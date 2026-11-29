@@ -44,7 +44,7 @@ repository.
 
 ![Downloads](https://img.shields.io/badge/downloads-7589-blue.svg)
 ![Visualizations](https://img.shields.io/badge/visualizations-1663-orange.svg)
-![Simulations](https://img.shields.io/badge/simulations-495-success.svg)
+![Simulations](https://img.shields.io/badge/simulations-496-success.svg)
 ![Users](https://img.shields.io/badge/users-345-lightgrey.svg)
 
 ## Repository organization
