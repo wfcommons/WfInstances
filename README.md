@@ -42,10 +42,10 @@ repository.
 
 <a href="https://wfinstances.ics.hawaii.edu" target="_blank"><img src="./wfinstances-browser-screenshot.jpeg" width=600 style="border-radius: 0.5em" /></a>
 
-![Downloads](https://img.shields.io/badge/downloads-7598-blue.svg)
-![Visualizations](https://img.shields.io/badge/visualizations-1689-orange.svg)
-![Simulations](https://img.shields.io/badge/simulations-517-success.svg)
-![Users](https://img.shields.io/badge/users-351-lightgrey.svg)
+![Downloads](https://img.shields.io/badge/downloads-7602-blue.svg)
+![Visualizations](https://img.shields.io/badge/visualizations-1692-orange.svg)
+![Simulations](https://img.shields.io/badge/simulations-519-success.svg)
+![Users](https://img.shields.io/badge/users-353-lightgrey.svg)
 
 ## Repository organization
 
