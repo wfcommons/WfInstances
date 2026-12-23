@@ -16,6 +16,7 @@ hosted in this directory use [WfFormat](https://github.com/wfcommons/WfFormat)
 | [`RASflow/`](./RASflow) | [RASflow](https://github.com/zhxiaokang/RASflow) — RNA-Seq analysis | Bioinformatics | `dirt02` |
 | [`rna-seq-star-deseq2/`](./rna-seq-star-deseq2) | [rna-seq-star-deseq2](https://github.com/snakemake-workflows/rna-seq-star-deseq2) — RNA-Seq with STAR and DESeq2 | Bioinformatics | `disco` |
 | [`varlociraptor/`](./varlociraptor) | [dna-seq-varlociraptor](https://github.com/snakemake-workflows/dna-seq-varlociraptor) — variant calling | Bioinformatics | `disco` |
+| [`PyPSA-Eur/`](./PyPSA-Eur) | [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur?utm_source=chatgpt.com) | European energy-system modeling | `disco` |
 
 ### Instance Naming Conventions
 
@@ -39,7 +40,7 @@ Each application encodes its execution parameters in the instance file name:
 
 Instances were obtained with the Snakemake log parser of the
 [WfCommons Python package](https://github.com/wfcommons/wfcommons), applied to the
-execution metadata and logs produced by Snakemake 9.20.0.
+execution metadata and logs produced by Snakemake 9.20.0+.
 
 ### Workflow Simulator
 

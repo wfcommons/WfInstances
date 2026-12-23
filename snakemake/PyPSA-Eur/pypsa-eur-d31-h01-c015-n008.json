@@ -1,0 +1,4855 @@
+{
+  "name": "pypsa-eur-be-d31-h01-c015-n008",
+  "description": "PyPSA-Eur electricity-only workflow for Belgium in 2050, using weather data from March 1\u201331, 2013, 1-hour resolution, 15 spatial clusters and 8 renewable yield scenarios including the baseline.",
+  "createdAt": "2026-12-22T14:07:56.982728-10:00",
+  "schemaVersion": "1.6",
+  "author": {
+    "name": "Henri Casanova",
+    "email": "support@wfcommons.org",
+    "institution": "University of Hawai\u02bbi at M\u0101noa",
+    "country": "US"
+  },
+  "workflow": {
+    "specification": {
+      "tasks": [
+        {
+          "name": "build_osm_boundaries_ID0000001",
+          "id": "build_osm_boundaries_ID0000001",
+          "parents": [],
+          "children": [
+            "build_nuts3_shapes_ID0000008"
+          ],
+          "inputFiles": [
+            "data/osm_boundaries/archive/unknown/XK_adm1.json",
+            "data/eez/archive/v12_20231025/World_EEZ_v12_20231025_LR/eez_v12_lowres.gpkg"
+          ],
+          "outputFiles": [
+            "data/osm_boundaries/build/unknown/XK_adm1.geojson"
+          ]
+        },
+        {
+          "name": "build_osm_boundaries_ID0000002",
+          "id": "build_osm_boundaries_ID0000002",
+          "parents": [],
+          "children": [
+            "build_nuts3_shapes_ID0000008"
+          ],
+          "inputFiles": [
+            "data/osm_boundaries/archive/unknown/BA_adm1.json",
+            "data/eez/archive/v12_20231025/World_EEZ_v12_20231025_LR/eez_v12_lowres.gpkg"
+          ],
+          "outputFiles": [
+            "data/osm_boundaries/build/unknown/BA_adm1.geojson"
+          ]
+        },
+        {
+          "name": "build_osm_boundaries_ID0000003",
+          "id": "build_osm_boundaries_ID0000003",
+          "parents": [],
+          "children": [
+            "build_nuts3_shapes_ID0000008"
+          ],
+          "inputFiles": [
+            "data/osm_boundaries/archive/unknown/MD_adm1.json",
+            "data/eez/archive/v12_20231025/World_EEZ_v12_20231025_LR/eez_v12_lowres.gpkg"
+          ],
+          "outputFiles": [
+            "data/osm_boundaries/build/unknown/MD_adm1.geojson"
+          ]
+        },
+        {
+          "name": "build_ship_raster_ID0000004",
+          "id": "build_ship_raster_ID0000004",
+          "parents": [],
+          "children": [
+            "determine_availability_matrix_ID0000027",
+            "determine_availability_matrix_ID0000028",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "inputFiles": [
+            "data/ship_raster/archive/v5/shipdensity_global.zip",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/shipdensity_raster.tif"
+          ]
+        },
+        {
+          "name": "build_osm_boundaries_ID0000005",
+          "id": "build_osm_boundaries_ID0000005",
+          "parents": [],
+          "children": [
+            "build_nuts3_shapes_ID0000008"
+          ],
+          "inputFiles": [
+            "data/osm_boundaries/archive/unknown/UA_adm1.json",
+            "data/eez/archive/v12_20231025/World_EEZ_v12_20231025_LR/eez_v12_lowres.gpkg"
+          ],
+          "outputFiles": [
+            "data/osm_boundaries/build/unknown/UA_adm1.geojson"
+          ]
+        },
+        {
+          "name": "build_offshore_shapes_ID0000006",
+          "id": "build_offshore_shapes_ID0000006",
+          "parents": [],
+          "children": [
+            "build_nuts3_shapes_ID0000008",
+            "build_shapes_ID0000011",
+            "base_network_ID0000012",
+            "build_transmission_projects_ID0000013"
+          ],
+          "inputFiles": [
+            "data/eez/archive/v12_20231025/World_EEZ_v12_20231025_LR/eez_v12_lowres.gpkg"
+          ],
+          "outputFiles": [
+            "resources/offshore_shapes.geojson"
+          ]
+        },
+        {
+          "name": "build_electricity_demand_ID0000007",
+          "id": "build_electricity_demand_ID0000007",
+          "parents": [],
+          "children": [
+            "build_electricity_demand_base_ID0000017"
+          ],
+          "inputFiles": [
+            "data/opsd_electricity_demand/archive/2026-02-02/electricity_demand_opsd_raw.csv",
+            "data/neso_electricity_demand/archive/2026-02-02/electricity_demand_neso_raw.csv",
+            "data/entsoe_electricity_demand/archive/2026-02-02/electricity_demand_entsoe_raw.csv",
+            "data/synthetic_electricity_demand/primary/v2/load_synthetic_raw.csv"
+          ],
+          "outputFiles": [
+            "resources/electricity_demand.csv"
+          ]
+        },
+        {
+          "name": "build_nuts3_shapes_ID0000008",
+          "id": "build_nuts3_shapes_ID0000008",
+          "parents": [
+            "build_osm_boundaries_ID0000001",
+            "build_osm_boundaries_ID0000002",
+            "build_osm_boundaries_ID0000003",
+            "build_osm_boundaries_ID0000005",
+            "build_offshore_shapes_ID0000006"
+          ],
+          "children": [
+            "build_population_layouts_ID0000010",
+            "build_shapes_ID0000011",
+            "base_network_ID0000012",
+            "build_electricity_demand_base_ID0000017"
+          ],
+          "inputFiles": [
+            "data/eu_nuts2021/archive/2021-01-01/ref-nuts-2021-01m.geojson/NUTS_RG_01M_2021_4326_LEVL_3.geojson",
+            "data/osm_boundaries/build/unknown/BA_adm1.geojson",
+            "data/osm_boundaries/build/unknown/MD_adm1.geojson",
+            "data/osm_boundaries/build/unknown/UA_adm1.geojson",
+            "data/osm_boundaries/build/unknown/XK_adm1.geojson",
+            "data/jrc_ardeco/archive/2021/ARDECO-SUVGDP.2021.table.csv",
+            "data/jrc_ardeco/archive/2021/ARDECO-SNPTD.2021.table.csv",
+            "resources/offshore_shapes.geojson",
+            "data/gdp_per_capita/archive/2018-02-06/GDP_per_capita_PPP_1990_2015_v2.nc",
+            "data/population_count/archive/2018-11-01/ppp_2019_1km_Aggregated.tif"
+          ],
+          "outputFiles": [
+            "resources/nuts3_shapes.geojson"
+          ]
+        },
+        {
+          "name": "build_co2_prices_ID0000009",
+          "id": "build_co2_prices_ID0000009",
+          "parents": [],
+          "children": [
+            "compose_network_ID0000092",
+            "compose_network_ID0000094",
+            "compose_network_ID0000097",
+            "compose_network_ID0000099",
+            "compose_network_ID0000103",
+            "compose_network_ID0000107",
+            "compose_network_ID0000110",
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "data/instrat_co2_prices/primary/unknown/prices_eu_ets_all.csv"
+          ],
+          "outputFiles": [
+            "resources/co2_price.csv"
+          ]
+        },
+        {
+          "name": "build_population_layouts_ID0000010",
+          "id": "build_population_layouts_ID0000010",
+          "parents": [
+            "build_nuts3_shapes_ID0000008"
+          ],
+          "children": [
+            "build_solar_rooftop_potentials_ID0000042",
+            "build_solar_rooftop_potentials_ID0000044",
+            "build_solar_rooftop_potentials_ID0000046",
+            "build_solar_rooftop_potentials_ID0000048",
+            "build_solar_rooftop_potentials_ID0000070",
+            "build_solar_rooftop_potentials_ID0000083",
+            "build_solar_rooftop_potentials_ID0000085",
+            "build_solar_rooftop_potentials_ID0000101"
+          ],
+          "inputFiles": [
+            "resources/nuts3_shapes.geojson",
+            "data/worldbank_urban_population/archive/2025-08-14/API_SP.URB.TOTL.IN.ZS_DS2_en_csv_v2.csv",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/pop_layout_urban.nc",
+            "resources/pop_layout_rural.nc"
+          ]
+        },
+        {
+          "name": "build_shapes_ID0000011",
+          "id": "build_shapes_ID0000011",
+          "parents": [
+            "build_offshore_shapes_ID0000006",
+            "build_nuts3_shapes_ID0000008"
+          ],
+          "children": [
+            "base_network_ID0000012",
+            "determine_availability_matrix_ID0000027",
+            "determine_availability_matrix_ID0000028",
+            "determine_availability_matrix_ID0000029",
+            "determine_availability_matrix_ID0000035",
+            "determine_availability_matrix_ID0000055",
+            "determine_availability_matrix_ID0000063",
+            "build_transmission_projects_ID0000013"
+          ],
+          "inputFiles": [
+            "resources/nuts3_shapes.geojson",
+            "resources/offshore_shapes.geojson"
+          ],
+          "outputFiles": [
+            "resources/country_shapes.geojson",
+            "resources/europe_shape.geojson"
+          ]
+        },
+        {
+          "name": "base_network_ID0000012",
+          "id": "base_network_ID0000012",
+          "parents": [
+            "build_offshore_shapes_ID0000006",
+            "build_nuts3_shapes_ID0000008",
+            "build_shapes_ID0000011"
+          ],
+          "children": [
+            "build_transmission_projects_ID0000013",
+            "build_line_rating_ID0000014",
+            "add_transmission_projects_and_dlr_ID0000015",
+            "simplify_network_ID0000016",
+            "cluster_network_ID0000026"
+          ],
+          "inputFiles": [
+            "data/osm/archive/0.8/converters.csv",
+            "data/osm/archive/0.8/transformers.csv",
+            "data/osm/archive/0.8/links.csv",
+            "data/osm/archive/0.8/lines.csv",
+            "data/osm/archive/0.8/buses.csv",
+            "resources/nuts3_shapes.geojson",
+            "resources/country_shapes.geojson",
+            "resources/offshore_shapes.geojson",
+            "resources/europe_shape.geojson"
+          ],
+          "outputFiles": [
+            "resources/networks/base.nc",
+            "resources/onshore_regions_base.geojson",
+            "resources/offshore_regions_base.geojson",
+            "resources/admin_shapes.geojson"
+          ]
+        },
+        {
+          "name": "build_transmission_projects_ID0000013",
+          "id": "build_transmission_projects_ID0000013",
+          "parents": [
+            "build_offshore_shapes_ID0000006",
+            "build_shapes_ID0000011",
+            "base_network_ID0000012"
+          ],
+          "children": [
+            "add_transmission_projects_and_dlr_ID0000015"
+          ],
+          "inputFiles": [
+            "resources/networks/base.nc",
+            "resources/offshore_shapes.geojson",
+            "resources/europe_shape.geojson",
+            "data/transmission_projects/tyndp2020",
+            "data/transmission_projects/nep",
+            "data/transmission_projects/manual"
+          ],
+          "outputFiles": [
+            "resources/transmission_projects/new_lines.csv",
+            "resources/transmission_projects/new_links.csv",
+            "resources/transmission_projects/adjust_lines.csv",
+            "resources/transmission_projects/adjust_links.csv",
+            "resources/transmission_projects/new_buses.csv"
+          ]
+        },
+        {
+          "name": "build_line_rating_ID0000014",
+          "id": "build_line_rating_ID0000014",
+          "parents": [
+            "base_network_ID0000012"
+          ],
+          "children": [
+            "add_transmission_projects_and_dlr_ID0000015"
+          ],
+          "inputFiles": [
+            "resources/networks/base.nc",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/dlr.nc"
+          ]
+        },
+        {
+          "name": "add_transmission_projects_and_dlr_ID0000015",
+          "id": "add_transmission_projects_and_dlr_ID0000015",
+          "parents": [
+            "base_network_ID0000012",
+            "build_transmission_projects_ID0000013",
+            "build_line_rating_ID0000014"
+          ],
+          "children": [
+            "simplify_network_ID0000016"
+          ],
+          "inputFiles": [
+            "resources/networks/base.nc",
+            "resources/dlr.nc",
+            "resources/transmission_projects/new_buses.csv",
+            "resources/transmission_projects/new_lines.csv",
+            "resources/transmission_projects/new_links.csv",
+            "resources/transmission_projects/adjust_lines.csv",
+            "resources/transmission_projects/adjust_links.csv"
+          ],
+          "outputFiles": [
+            "resources/networks/base_extended.nc"
+          ]
+        },
+        {
+          "name": "simplify_network_ID0000016",
+          "id": "simplify_network_ID0000016",
+          "parents": [
+            "base_network_ID0000012",
+            "add_transmission_projects_and_dlr_ID0000015"
+          ],
+          "children": [
+            "build_electricity_demand_base_ID0000017",
+            "process_cost_data_ID0000018",
+            "process_cost_data_ID0000019",
+            "process_cost_data_ID0000020",
+            "process_cost_data_ID0000021",
+            "process_cost_data_ID0000022",
+            "process_cost_data_ID0000023",
+            "process_cost_data_ID0000024",
+            "process_cost_data_ID0000025",
+            "cluster_network_ID0000026"
+          ],
+          "inputFiles": [
+            "resources/networks/base_extended.nc",
+            "resources/onshore_regions_base.geojson",
+            "resources/offshore_regions_base.geojson",
+            "resources/admin_shapes.geojson"
+          ],
+          "outputFiles": [
+            "resources/networks/simplified.nc",
+            "resources/onshore_regions_simplified.geojson",
+            "resources/offshore_regions_simplified.geojson",
+            "resources/busmap_simplify_network.csv"
+          ]
+        },
+        {
+          "name": "build_electricity_demand_base_ID0000017",
+          "id": "build_electricity_demand_base_ID0000017",
+          "parents": [
+            "build_electricity_demand_ID0000007",
+            "build_nuts3_shapes_ID0000008",
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "cluster_network_ID0000026",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "resources/onshore_regions_simplified.geojson",
+            "data/jrc_energy_atlas/archive/2026-02-16/electricity_tot_demand_2019.tif",
+            "data/desnz_electricity_consumption/archive/2026-02-16/Subnational_electricity_consumption_statistics_2005-2024.xlsx",
+            "data/ons_lad/archive/may-2024/Local_Authority_Districts_May_2024_Boundaries__UK_BSC.geojson",
+            "resources/nuts3_shapes.geojson",
+            "resources/electricity_demand.csv"
+          ],
+          "outputFiles": [
+            "resources/electricity_demand_simplified.nc"
+          ]
+        },
+        {
+          "name": "process_cost_data_ID0000018",
+          "id": "process_cost_data_ID0000018",
+          "parents": [
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "compose_network_ID0000097"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "data/costs/archive/v0.16.0/costs_2050.csv",
+            "data/custom_costs.csv"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/costs_2050_processed.csv"
+          ]
+        },
+        {
+          "name": "process_cost_data_ID0000019",
+          "id": "process_cost_data_ID0000019",
+          "parents": [
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "compose_network_ID0000099"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "data/costs/archive/v0.16.0/costs_2050.csv",
+            "data/custom_costs.csv"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/costs_2050_processed.csv"
+          ]
+        },
+        {
+          "name": "process_cost_data_ID0000020",
+          "id": "process_cost_data_ID0000020",
+          "parents": [
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "compose_network_ID0000103"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "data/costs/archive/v0.16.0/costs_2050.csv",
+            "data/custom_costs.csv"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/costs_2050_processed.csv"
+          ]
+        },
+        {
+          "name": "process_cost_data_ID0000021",
+          "id": "process_cost_data_ID0000021",
+          "parents": [
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "compose_network_ID0000092"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "data/costs/archive/v0.16.0/costs_2050.csv",
+            "data/custom_costs.csv"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/costs_2050_processed.csv"
+          ]
+        },
+        {
+          "name": "process_cost_data_ID0000022",
+          "id": "process_cost_data_ID0000022",
+          "parents": [
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "compose_network_ID0000110"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "data/costs/archive/v0.16.0/costs_2050.csv",
+            "data/custom_costs.csv"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/costs_2050_processed.csv"
+          ]
+        },
+        {
+          "name": "process_cost_data_ID0000023",
+          "id": "process_cost_data_ID0000023",
+          "parents": [
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "data/costs/archive/v0.16.0/costs_2050.csv",
+            "data/custom_costs.csv"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/costs_2050_processed.csv"
+          ]
+        },
+        {
+          "name": "process_cost_data_ID0000024",
+          "id": "process_cost_data_ID0000024",
+          "parents": [
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "compose_network_ID0000094"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "data/costs/archive/v0.16.0/costs_2050.csv",
+            "data/custom_costs.csv"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/costs_2050_processed.csv"
+          ]
+        },
+        {
+          "name": "process_cost_data_ID0000025",
+          "id": "process_cost_data_ID0000025",
+          "parents": [
+            "simplify_network_ID0000016"
+          ],
+          "children": [
+            "compose_network_ID0000107"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "data/costs/archive/v0.16.0/costs_2050.csv",
+            "data/custom_costs.csv"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/costs_2050_processed.csv"
+          ]
+        },
+        {
+          "name": "cluster_network_ID0000026",
+          "id": "cluster_network_ID0000026",
+          "parents": [
+            "base_network_ID0000012",
+            "simplify_network_ID0000016",
+            "build_electricity_demand_base_ID0000017"
+          ],
+          "children": [
+            "build_powerplants_ID0000082",
+            "time_aggregation_ID0000089",
+            "time_aggregation_ID0000090",
+            "time_aggregation_ID0000091",
+            "compose_network_ID0000092",
+            "time_aggregation_ID0000093",
+            "compose_network_ID0000094",
+            "time_aggregation_ID0000096",
+            "compose_network_ID0000097",
+            "time_aggregation_ID0000098",
+            "compose_network_ID0000099",
+            "compose_network_ID0000103",
+            "time_aggregation_ID0000106",
+            "compose_network_ID0000107",
+            "time_aggregation_ID0000109",
+            "compose_network_ID0000110",
+            "compose_network_ID0000112",
+            "build_renewable_profiles_ID0000030",
+            "build_renewable_profiles_ID0000031",
+            "build_renewable_profiles_ID0000032",
+            "build_renewable_profiles_ID0000033",
+            "build_renewable_profiles_ID0000034",
+            "determine_availability_matrix_ID0000035",
+            "build_renewable_profiles_ID0000036",
+            "build_renewable_profiles_ID0000037",
+            "build_renewable_profiles_ID0000038",
+            "build_renewable_profiles_ID0000039",
+            "build_renewable_profiles_ID0000040",
+            "build_renewable_profiles_ID0000041",
+            "build_renewable_profiles_ID0000043",
+            "build_renewable_profiles_ID0000045",
+            "build_renewable_profiles_ID0000047",
+            "build_renewable_profiles_ID0000049",
+            "build_renewable_profiles_ID0000050",
+            "build_renewable_profiles_ID0000051",
+            "build_renewable_profiles_ID0000052",
+            "build_renewable_profiles_ID0000053",
+            "build_renewable_profiles_ID0000054",
+            "determine_availability_matrix_ID0000055",
+            "build_renewable_profiles_ID0000056",
+            "build_renewable_profiles_ID0000057",
+            "build_renewable_profiles_ID0000058",
+            "build_renewable_profiles_ID0000059",
+            "build_renewable_profiles_ID0000060",
+            "build_renewable_profiles_ID0000061",
+            "build_renewable_profiles_ID0000062",
+            "determine_availability_matrix_ID0000063",
+            "build_renewable_profiles_ID0000064",
+            "build_renewable_profiles_ID0000065",
+            "build_renewable_profiles_ID0000066",
+            "build_renewable_profiles_ID0000067",
+            "build_renewable_profiles_ID0000068",
+            "build_renewable_profiles_ID0000069",
+            "build_renewable_profiles_ID0000071",
+            "build_renewable_profiles_ID0000072",
+            "build_renewable_profiles_ID0000073",
+            "build_renewable_profiles_ID0000074",
+            "build_renewable_profiles_ID0000075",
+            "build_renewable_profiles_ID0000076",
+            "build_renewable_profiles_ID0000077",
+            "build_renewable_profiles_ID0000078",
+            "build_renewable_profiles_ID0000079",
+            "build_renewable_profiles_ID0000080",
+            "build_renewable_profiles_ID0000081",
+            "build_renewable_profiles_ID0000084",
+            "build_renewable_profiles_ID0000086",
+            "build_renewable_profiles_ID0000087",
+            "build_renewable_profiles_ID0000100",
+            "determine_availability_matrix_ID0000027",
+            "determine_availability_matrix_ID0000028",
+            "determine_availability_matrix_ID0000029",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "inputFiles": [
+            "resources/networks/simplified.nc",
+            "resources/admin_shapes.geojson",
+            "resources/onshore_regions_simplified.geojson",
+            "resources/offshore_regions_simplified.geojson",
+            "resources/electricity_demand_simplified.nc"
+          ],
+          "outputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "resources/busmap_cluster_network.csv",
+            "resources/linemap_cluster_network.csv"
+          ]
+        },
+        {
+          "name": "determine_availability_matrix_ID0000027",
+          "id": "determine_availability_matrix_ID0000027",
+          "parents": [
+            "build_ship_raster_ID0000004",
+            "build_shapes_ID0000011",
+            "cluster_network_ID0000026"
+          ],
+          "children": [
+            "build_renewable_profiles_ID0000050",
+            "build_renewable_profiles_ID0000052",
+            "build_renewable_profiles_ID0000053",
+            "build_renewable_profiles_ID0000054",
+            "build_renewable_profiles_ID0000074",
+            "build_renewable_profiles_ID0000081",
+            "build_renewable_profiles_ID0000086",
+            "build_renewable_profiles_ID0000087"
+          ],
+          "inputFiles": [
+            "data/corine/archive/v18_5/corine.tif",
+            "data/natura/archive/2025-08-15/natura.tiff",
+            "resources/shipdensity_raster.tif",
+            "resources/country_shapes.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/availability_matrix_offwind-ac.nc"
+          ]
+        },
+        {
+          "name": "determine_availability_matrix_ID0000028",
+          "id": "determine_availability_matrix_ID0000028",
+          "parents": [
+            "build_ship_raster_ID0000004",
+            "build_shapes_ID0000011",
+            "cluster_network_ID0000026"
+          ],
+          "children": [
+            "build_renewable_profiles_ID0000032",
+            "build_renewable_profiles_ID0000033",
+            "build_renewable_profiles_ID0000037",
+            "build_renewable_profiles_ID0000038",
+            "build_renewable_profiles_ID0000040",
+            "build_renewable_profiles_ID0000049",
+            "build_renewable_profiles_ID0000051",
+            "build_renewable_profiles_ID0000068"
+          ],
+          "inputFiles": [
+            "data/corine/archive/v18_5/corine.tif",
+            "data/natura/archive/2025-08-15/natura.tiff",
+            "resources/shipdensity_raster.tif",
+            "resources/country_shapes.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/availability_matrix_offwind-dc.nc"
+          ]
+        },
+        {
+          "name": "determine_availability_matrix_ID0000029",
+          "id": "determine_availability_matrix_ID0000029",
+          "parents": [
+            "build_ship_raster_ID0000004",
+            "build_shapes_ID0000011",
+            "cluster_network_ID0000026"
+          ],
+          "children": [
+            "build_renewable_profiles_ID0000030",
+            "build_renewable_profiles_ID0000031",
+            "build_renewable_profiles_ID0000034",
+            "build_renewable_profiles_ID0000039",
+            "build_renewable_profiles_ID0000067",
+            "build_renewable_profiles_ID0000076",
+            "build_renewable_profiles_ID0000077",
+            "build_renewable_profiles_ID0000079"
+          ],
+          "inputFiles": [
+            "data/corine/archive/v18_5/corine.tif",
+            "data/natura/archive/2025-08-15/natura.tiff",
+            "resources/shipdensity_raster.tif",
+            "resources/country_shapes.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/availability_matrix_offwind-float.nc"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000030",
+          "id": "build_renewable_profiles_ID0000030",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "children": [
+            "time_aggregation_ID0000109",
+            "compose_network_ID0000110"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-float.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/profile_offwind-float.nc",
+            "resources/yield_00001/regions_by_class_offwind-float.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000031",
+          "id": "build_renewable_profiles_ID0000031",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "children": [
+            "time_aggregation_ID0000106",
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-float.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/profile_offwind-float.nc",
+            "resources/yield_00007/regions_by_class_offwind-float.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000032",
+          "id": "build_renewable_profiles_ID0000032",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000028"
+          ],
+          "children": [
+            "time_aggregation_ID0000091",
+            "compose_network_ID0000092"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-dc.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/profile_offwind-dc.nc",
+            "resources/yield_00005/regions_by_class_offwind-dc.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000033",
+          "id": "build_renewable_profiles_ID0000033",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000028"
+          ],
+          "children": [
+            "time_aggregation_ID0000089",
+            "compose_network_ID0000103"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-dc.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/profile_offwind-dc.nc",
+            "resources/yield_00004/regions_by_class_offwind-dc.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000034",
+          "id": "build_renewable_profiles_ID0000034",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "children": [
+            "time_aggregation_ID0000093",
+            "compose_network_ID0000094"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-float.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/profile_offwind-float.nc",
+            "resources/yield_00000/regions_by_class_offwind-float.geojson"
+          ]
+        },
+        {
+          "name": "determine_availability_matrix_ID0000035",
+          "id": "determine_availability_matrix_ID0000035",
+          "parents": [
+            "build_shapes_ID0000011",
+            "cluster_network_ID0000026"
+          ],
+          "children": [
+            "build_renewable_profiles_ID0000036",
+            "build_renewable_profiles_ID0000041",
+            "build_renewable_profiles_ID0000043",
+            "build_renewable_profiles_ID0000045",
+            "build_renewable_profiles_ID0000047",
+            "build_renewable_profiles_ID0000069",
+            "build_renewable_profiles_ID0000084",
+            "build_renewable_profiles_ID0000100"
+          ],
+          "inputFiles": [
+            "data/corine/archive/v18_5/corine.tif",
+            "data/natura/archive/2025-08-15/natura.tiff",
+            "resources/country_shapes.geojson",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/availability_matrix_solar.nc"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000036",
+          "id": "build_renewable_profiles_ID0000036",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000035"
+          ],
+          "children": [
+            "time_aggregation_ID0000093",
+            "compose_network_ID0000094",
+            "build_solar_rooftop_potentials_ID0000083"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/profile_solar.nc",
+            "resources/yield_00000/regions_by_class_solar.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000037",
+          "id": "build_renewable_profiles_ID0000037",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000028"
+          ],
+          "children": [
+            "time_aggregation_ID0000098",
+            "compose_network_ID0000099"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-dc.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/profile_offwind-dc.nc",
+            "resources/yield_00003/regions_by_class_offwind-dc.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000038",
+          "id": "build_renewable_profiles_ID0000038",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000028"
+          ],
+          "children": [
+            "time_aggregation_ID0000096",
+            "compose_network_ID0000097"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-dc.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/profile_offwind-dc.nc",
+            "resources/yield_00002/regions_by_class_offwind-dc.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000039",
+          "id": "build_renewable_profiles_ID0000039",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "children": [
+            "time_aggregation_ID0000090",
+            "compose_network_ID0000107"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-float.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/profile_offwind-float.nc",
+            "resources/yield_00006/regions_by_class_offwind-float.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000040",
+          "id": "build_renewable_profiles_ID0000040",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000028"
+          ],
+          "children": [
+            "time_aggregation_ID0000106",
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-dc.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/profile_offwind-dc.nc",
+            "resources/yield_00007/regions_by_class_offwind-dc.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000041",
+          "id": "build_renewable_profiles_ID0000041",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000035"
+          ],
+          "children": [
+            "time_aggregation_ID0000091",
+            "compose_network_ID0000092",
+            "build_solar_rooftop_potentials_ID0000042"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/profile_solar.nc",
+            "resources/yield_00005/regions_by_class_solar.geojson"
+          ]
+        },
+        {
+          "name": "build_solar_rooftop_potentials_ID0000042",
+          "id": "build_solar_rooftop_potentials_ID0000042",
+          "parents": [
+            "build_population_layouts_ID0000010",
+            "build_renewable_profiles_ID0000041"
+          ],
+          "children": [
+            "compose_network_ID0000092"
+          ],
+          "inputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/yield_00005/regions_by_class_solar.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/solar_rooftop_potentials.csv"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000043",
+          "id": "build_renewable_profiles_ID0000043",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000035"
+          ],
+          "children": [
+            "time_aggregation_ID0000089",
+            "compose_network_ID0000103",
+            "build_solar_rooftop_potentials_ID0000044"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/profile_solar.nc",
+            "resources/yield_00004/regions_by_class_solar.geojson"
+          ]
+        },
+        {
+          "name": "build_solar_rooftop_potentials_ID0000044",
+          "id": "build_solar_rooftop_potentials_ID0000044",
+          "parents": [
+            "build_population_layouts_ID0000010",
+            "build_renewable_profiles_ID0000043"
+          ],
+          "children": [
+            "compose_network_ID0000103"
+          ],
+          "inputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/yield_00004/regions_by_class_solar.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/solar_rooftop_potentials.csv"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000045",
+          "id": "build_renewable_profiles_ID0000045",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000035"
+          ],
+          "children": [
+            "time_aggregation_ID0000098",
+            "compose_network_ID0000099",
+            "build_solar_rooftop_potentials_ID0000046"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/profile_solar.nc",
+            "resources/yield_00003/regions_by_class_solar.geojson"
+          ]
+        },
+        {
+          "name": "build_solar_rooftop_potentials_ID0000046",
+          "id": "build_solar_rooftop_potentials_ID0000046",
+          "parents": [
+            "build_population_layouts_ID0000010",
+            "build_renewable_profiles_ID0000045"
+          ],
+          "children": [
+            "compose_network_ID0000099"
+          ],
+          "inputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/yield_00003/regions_by_class_solar.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/solar_rooftop_potentials.csv"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000047",
+          "id": "build_renewable_profiles_ID0000047",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000035"
+          ],
+          "children": [
+            "time_aggregation_ID0000096",
+            "compose_network_ID0000097",
+            "build_solar_rooftop_potentials_ID0000048"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/profile_solar.nc",
+            "resources/yield_00002/regions_by_class_solar.geojson"
+          ]
+        },
+        {
+          "name": "build_solar_rooftop_potentials_ID0000048",
+          "id": "build_solar_rooftop_potentials_ID0000048",
+          "parents": [
+            "build_population_layouts_ID0000010",
+            "build_renewable_profiles_ID0000047"
+          ],
+          "children": [
+            "compose_network_ID0000097"
+          ],
+          "inputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/yield_00002/regions_by_class_solar.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/solar_rooftop_potentials.csv"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000049",
+          "id": "build_renewable_profiles_ID0000049",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000028"
+          ],
+          "children": [
+            "time_aggregation_ID0000109",
+            "compose_network_ID0000110"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-dc.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/profile_offwind-dc.nc",
+            "resources/yield_00001/regions_by_class_offwind-dc.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000050",
+          "id": "build_renewable_profiles_ID0000050",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000027"
+          ],
+          "children": [
+            "time_aggregation_ID0000096",
+            "compose_network_ID0000097"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-ac.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/profile_offwind-ac.nc",
+            "resources/yield_00002/regions_by_class_offwind-ac.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000051",
+          "id": "build_renewable_profiles_ID0000051",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000028"
+          ],
+          "children": [
+            "time_aggregation_ID0000090",
+            "compose_network_ID0000107"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-dc.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/profile_offwind-dc.nc",
+            "resources/yield_00006/regions_by_class_offwind-dc.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000052",
+          "id": "build_renewable_profiles_ID0000052",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000027"
+          ],
+          "children": [
+            "time_aggregation_ID0000091",
+            "compose_network_ID0000092"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-ac.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/profile_offwind-ac.nc",
+            "resources/yield_00005/regions_by_class_offwind-ac.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000053",
+          "id": "build_renewable_profiles_ID0000053",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000027"
+          ],
+          "children": [
+            "time_aggregation_ID0000089",
+            "compose_network_ID0000103"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-ac.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/profile_offwind-ac.nc",
+            "resources/yield_00004/regions_by_class_offwind-ac.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000054",
+          "id": "build_renewable_profiles_ID0000054",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000027"
+          ],
+          "children": [
+            "time_aggregation_ID0000093",
+            "compose_network_ID0000094"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-ac.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/profile_offwind-ac.nc",
+            "resources/yield_00000/regions_by_class_offwind-ac.geojson"
+          ]
+        },
+        {
+          "name": "determine_availability_matrix_ID0000055",
+          "id": "determine_availability_matrix_ID0000055",
+          "parents": [
+            "build_shapes_ID0000011",
+            "cluster_network_ID0000026"
+          ],
+          "children": [
+            "build_renewable_profiles_ID0000056",
+            "build_renewable_profiles_ID0000057",
+            "build_renewable_profiles_ID0000058",
+            "build_renewable_profiles_ID0000059",
+            "build_renewable_profiles_ID0000060",
+            "build_renewable_profiles_ID0000061",
+            "build_renewable_profiles_ID0000062",
+            "build_renewable_profiles_ID0000066"
+          ],
+          "inputFiles": [
+            "data/corine/archive/v18_5/corine.tif",
+            "data/natura/archive/2025-08-15/natura.tiff",
+            "resources/country_shapes.geojson",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/availability_matrix_solar-hsat.nc"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000056",
+          "id": "build_renewable_profiles_ID0000056",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000055"
+          ],
+          "children": [
+            "time_aggregation_ID0000091",
+            "compose_network_ID0000092"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar-hsat.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/profile_solar-hsat.nc",
+            "resources/yield_00005/regions_by_class_solar-hsat.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000057",
+          "id": "build_renewable_profiles_ID0000057",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000055"
+          ],
+          "children": [
+            "time_aggregation_ID0000089",
+            "compose_network_ID0000103"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar-hsat.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/profile_solar-hsat.nc",
+            "resources/yield_00004/regions_by_class_solar-hsat.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000058",
+          "id": "build_renewable_profiles_ID0000058",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000055"
+          ],
+          "children": [
+            "time_aggregation_ID0000098",
+            "compose_network_ID0000099"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar-hsat.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/profile_solar-hsat.nc",
+            "resources/yield_00003/regions_by_class_solar-hsat.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000059",
+          "id": "build_renewable_profiles_ID0000059",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000055"
+          ],
+          "children": [
+            "time_aggregation_ID0000096",
+            "compose_network_ID0000097"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar-hsat.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/profile_solar-hsat.nc",
+            "resources/yield_00002/regions_by_class_solar-hsat.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000060",
+          "id": "build_renewable_profiles_ID0000060",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000055"
+          ],
+          "children": [
+            "time_aggregation_ID0000093",
+            "compose_network_ID0000094"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar-hsat.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/profile_solar-hsat.nc",
+            "resources/yield_00000/regions_by_class_solar-hsat.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000061",
+          "id": "build_renewable_profiles_ID0000061",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000055"
+          ],
+          "children": [
+            "time_aggregation_ID0000109",
+            "compose_network_ID0000110"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar-hsat.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/profile_solar-hsat.nc",
+            "resources/yield_00001/regions_by_class_solar-hsat.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000062",
+          "id": "build_renewable_profiles_ID0000062",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000055"
+          ],
+          "children": [
+            "time_aggregation_ID0000106",
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar-hsat.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/profile_solar-hsat.nc",
+            "resources/yield_00007/regions_by_class_solar-hsat.geojson"
+          ]
+        },
+        {
+          "name": "determine_availability_matrix_ID0000063",
+          "id": "determine_availability_matrix_ID0000063",
+          "parents": [
+            "build_shapes_ID0000011",
+            "cluster_network_ID0000026"
+          ],
+          "children": [
+            "build_renewable_profiles_ID0000064",
+            "build_renewable_profiles_ID0000065",
+            "build_renewable_profiles_ID0000071",
+            "build_renewable_profiles_ID0000072",
+            "build_renewable_profiles_ID0000073",
+            "build_renewable_profiles_ID0000075",
+            "build_renewable_profiles_ID0000078",
+            "build_renewable_profiles_ID0000080"
+          ],
+          "inputFiles": [
+            "data/corine/archive/v18_5/corine.tif",
+            "data/natura/archive/2025-08-15/natura.tiff",
+            "resources/country_shapes.geojson",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/availability_matrix_onwind.nc"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000064",
+          "id": "build_renewable_profiles_ID0000064",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000063"
+          ],
+          "children": [
+            "time_aggregation_ID0000093",
+            "compose_network_ID0000094"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_onwind.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/profile_onwind.nc",
+            "resources/yield_00000/regions_by_class_onwind.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000065",
+          "id": "build_renewable_profiles_ID0000065",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000063"
+          ],
+          "children": [
+            "time_aggregation_ID0000090",
+            "compose_network_ID0000107"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_onwind.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/profile_onwind.nc",
+            "resources/yield_00006/regions_by_class_onwind.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000066",
+          "id": "build_renewable_profiles_ID0000066",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000055"
+          ],
+          "children": [
+            "time_aggregation_ID0000090",
+            "compose_network_ID0000107"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar-hsat.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/profile_solar-hsat.nc",
+            "resources/yield_00006/regions_by_class_solar-hsat.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000067",
+          "id": "build_renewable_profiles_ID0000067",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "children": [
+            "time_aggregation_ID0000098",
+            "compose_network_ID0000099"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-float.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/profile_offwind-float.nc",
+            "resources/yield_00003/regions_by_class_offwind-float.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000068",
+          "id": "build_renewable_profiles_ID0000068",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000028"
+          ],
+          "children": [
+            "time_aggregation_ID0000093",
+            "compose_network_ID0000094"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-dc.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/profile_offwind-dc.nc",
+            "resources/yield_00000/regions_by_class_offwind-dc.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000069",
+          "id": "build_renewable_profiles_ID0000069",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000035"
+          ],
+          "children": [
+            "time_aggregation_ID0000109",
+            "compose_network_ID0000110",
+            "build_solar_rooftop_potentials_ID0000070"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/profile_solar.nc",
+            "resources/yield_00001/regions_by_class_solar.geojson"
+          ]
+        },
+        {
+          "name": "build_solar_rooftop_potentials_ID0000070",
+          "id": "build_solar_rooftop_potentials_ID0000070",
+          "parents": [
+            "build_population_layouts_ID0000010",
+            "build_renewable_profiles_ID0000069"
+          ],
+          "children": [
+            "compose_network_ID0000110"
+          ],
+          "inputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/yield_00001/regions_by_class_solar.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/solar_rooftop_potentials.csv"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000071",
+          "id": "build_renewable_profiles_ID0000071",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000063"
+          ],
+          "children": [
+            "time_aggregation_ID0000089",
+            "compose_network_ID0000103"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_onwind.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/profile_onwind.nc",
+            "resources/yield_00004/regions_by_class_onwind.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000072",
+          "id": "build_renewable_profiles_ID0000072",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000063"
+          ],
+          "children": [
+            "time_aggregation_ID0000098",
+            "compose_network_ID0000099"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_onwind.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/profile_onwind.nc",
+            "resources/yield_00003/regions_by_class_onwind.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000073",
+          "id": "build_renewable_profiles_ID0000073",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000063"
+          ],
+          "children": [
+            "time_aggregation_ID0000096",
+            "compose_network_ID0000097"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_onwind.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/profile_onwind.nc",
+            "resources/yield_00002/regions_by_class_onwind.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000074",
+          "id": "build_renewable_profiles_ID0000074",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000027"
+          ],
+          "children": [
+            "time_aggregation_ID0000106",
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-ac.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/profile_offwind-ac.nc",
+            "resources/yield_00007/regions_by_class_offwind-ac.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000075",
+          "id": "build_renewable_profiles_ID0000075",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000063"
+          ],
+          "children": [
+            "time_aggregation_ID0000091",
+            "compose_network_ID0000092"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_onwind.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/profile_onwind.nc",
+            "resources/yield_00005/regions_by_class_onwind.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000076",
+          "id": "build_renewable_profiles_ID0000076",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "children": [
+            "time_aggregation_ID0000091",
+            "compose_network_ID0000092"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-float.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/profile_offwind-float.nc",
+            "resources/yield_00005/regions_by_class_offwind-float.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000077",
+          "id": "build_renewable_profiles_ID0000077",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "children": [
+            "time_aggregation_ID0000089",
+            "compose_network_ID0000103"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-float.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/profile_offwind-float.nc",
+            "resources/yield_00004/regions_by_class_offwind-float.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000078",
+          "id": "build_renewable_profiles_ID0000078",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000063"
+          ],
+          "children": [
+            "time_aggregation_ID0000106",
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_onwind.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/profile_onwind.nc",
+            "resources/yield_00007/regions_by_class_onwind.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000079",
+          "id": "build_renewable_profiles_ID0000079",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000029"
+          ],
+          "children": [
+            "time_aggregation_ID0000096",
+            "compose_network_ID0000097"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-float.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/profile_offwind-float.nc",
+            "resources/yield_00002/regions_by_class_offwind-float.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000080",
+          "id": "build_renewable_profiles_ID0000080",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000063"
+          ],
+          "children": [
+            "time_aggregation_ID0000109",
+            "compose_network_ID0000110"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_onwind.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/profile_onwind.nc",
+            "resources/yield_00001/regions_by_class_onwind.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000081",
+          "id": "build_renewable_profiles_ID0000081",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000027"
+          ],
+          "children": [
+            "time_aggregation_ID0000109",
+            "compose_network_ID0000110"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-ac.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/profile_offwind-ac.nc",
+            "resources/yield_00001/regions_by_class_offwind-ac.geojson"
+          ]
+        },
+        {
+          "name": "build_powerplants_ID0000082",
+          "id": "build_powerplants_ID0000082",
+          "parents": [
+            "cluster_network_ID0000026"
+          ],
+          "children": [
+            "compose_network_ID0000092",
+            "compose_network_ID0000094",
+            "compose_network_ID0000097",
+            "compose_network_ID0000099",
+            "compose_network_ID0000103",
+            "compose_network_ID0000107",
+            "compose_network_ID0000110",
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/powerplants/archive/0.9.1/powerplants.csv"
+          ],
+          "outputFiles": [
+            "resources/powerplants.csv"
+          ]
+        },
+        {
+          "name": "build_solar_rooftop_potentials_ID0000083",
+          "id": "build_solar_rooftop_potentials_ID0000083",
+          "parents": [
+            "build_population_layouts_ID0000010",
+            "build_renewable_profiles_ID0000036"
+          ],
+          "children": [
+            "compose_network_ID0000094"
+          ],
+          "inputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/yield_00000/regions_by_class_solar.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/solar_rooftop_potentials.csv"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000084",
+          "id": "build_renewable_profiles_ID0000084",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000035"
+          ],
+          "children": [
+            "time_aggregation_ID0000090",
+            "compose_network_ID0000107",
+            "build_solar_rooftop_potentials_ID0000085"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/profile_solar.nc",
+            "resources/yield_00006/regions_by_class_solar.geojson"
+          ]
+        },
+        {
+          "name": "build_solar_rooftop_potentials_ID0000085",
+          "id": "build_solar_rooftop_potentials_ID0000085",
+          "parents": [
+            "build_population_layouts_ID0000010",
+            "build_renewable_profiles_ID0000084"
+          ],
+          "children": [
+            "compose_network_ID0000107"
+          ],
+          "inputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/yield_00006/regions_by_class_solar.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/solar_rooftop_potentials.csv"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000086",
+          "id": "build_renewable_profiles_ID0000086",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000027"
+          ],
+          "children": [
+            "time_aggregation_ID0000090",
+            "compose_network_ID0000107"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-ac.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/profile_offwind-ac.nc",
+            "resources/yield_00006/regions_by_class_offwind-ac.geojson"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000087",
+          "id": "build_renewable_profiles_ID0000087",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000027"
+          ],
+          "children": [
+            "time_aggregation_ID0000098",
+            "compose_network_ID0000099"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_offwind-ac.nc",
+            "resources/onshore_regions.geojson",
+            "resources/offshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/profile_offwind-ac.nc",
+            "resources/yield_00003/regions_by_class_offwind-ac.geojson"
+          ]
+        },
+        {
+          "name": "cluster_electricity_demand_ID0000088",
+          "id": "cluster_electricity_demand_ID0000088",
+          "parents": [
+            "build_electricity_demand_base_ID0000017",
+            "cluster_network_ID0000026"
+          ],
+          "children": [
+            "time_aggregation_ID0000089",
+            "time_aggregation_ID0000090",
+            "time_aggregation_ID0000091",
+            "compose_network_ID0000092",
+            "time_aggregation_ID0000093",
+            "compose_network_ID0000094",
+            "time_aggregation_ID0000096",
+            "compose_network_ID0000097",
+            "time_aggregation_ID0000098",
+            "compose_network_ID0000099",
+            "compose_network_ID0000103",
+            "time_aggregation_ID0000106",
+            "compose_network_ID0000107",
+            "time_aggregation_ID0000109",
+            "compose_network_ID0000110",
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/electricity_demand_simplified.nc",
+            "resources/busmap_cluster_network.csv"
+          ],
+          "outputFiles": [
+            "resources/electricity_demand.nc"
+          ]
+        },
+        {
+          "name": "time_aggregation_ID0000089",
+          "id": "time_aggregation_ID0000089",
+          "parents": [
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000033",
+            "build_renewable_profiles_ID0000043",
+            "build_renewable_profiles_ID0000053",
+            "build_renewable_profiles_ID0000057",
+            "build_renewable_profiles_ID0000071",
+            "build_renewable_profiles_ID0000077",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "children": [
+            "compose_network_ID0000103"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/electricity_demand.nc",
+            "resources/yield_00004/profile_solar.nc",
+            "resources/yield_00004/profile_solar-hsat.nc",
+            "resources/yield_00004/profile_onwind.nc",
+            "resources/yield_00004/profile_offwind-ac.nc",
+            "resources/yield_00004/profile_offwind-dc.nc",
+            "resources/yield_00004/profile_offwind-float.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/snapshot_weightings.csv"
+          ]
+        },
+        {
+          "name": "time_aggregation_ID0000090",
+          "id": "time_aggregation_ID0000090",
+          "parents": [
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000039",
+            "build_renewable_profiles_ID0000051",
+            "build_renewable_profiles_ID0000065",
+            "build_renewable_profiles_ID0000066",
+            "build_renewable_profiles_ID0000084",
+            "build_renewable_profiles_ID0000086",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "children": [
+            "compose_network_ID0000107"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/electricity_demand.nc",
+            "resources/yield_00006/profile_solar.nc",
+            "resources/yield_00006/profile_solar-hsat.nc",
+            "resources/yield_00006/profile_onwind.nc",
+            "resources/yield_00006/profile_offwind-ac.nc",
+            "resources/yield_00006/profile_offwind-dc.nc",
+            "resources/yield_00006/profile_offwind-float.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/snapshot_weightings.csv"
+          ]
+        },
+        {
+          "name": "time_aggregation_ID0000091",
+          "id": "time_aggregation_ID0000091",
+          "parents": [
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000032",
+            "build_renewable_profiles_ID0000041",
+            "build_renewable_profiles_ID0000052",
+            "build_renewable_profiles_ID0000056",
+            "build_renewable_profiles_ID0000075",
+            "build_renewable_profiles_ID0000076",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "children": [
+            "compose_network_ID0000092"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/electricity_demand.nc",
+            "resources/yield_00005/profile_solar.nc",
+            "resources/yield_00005/profile_solar-hsat.nc",
+            "resources/yield_00005/profile_onwind.nc",
+            "resources/yield_00005/profile_offwind-ac.nc",
+            "resources/yield_00005/profile_offwind-dc.nc",
+            "resources/yield_00005/profile_offwind-float.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/snapshot_weightings.csv"
+          ]
+        },
+        {
+          "name": "compose_network_ID0000092",
+          "id": "compose_network_ID0000092",
+          "parents": [
+            "build_co2_prices_ID0000009",
+            "process_cost_data_ID0000021",
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000032",
+            "build_renewable_profiles_ID0000041",
+            "build_solar_rooftop_potentials_ID0000042",
+            "build_renewable_profiles_ID0000052",
+            "build_renewable_profiles_ID0000056",
+            "build_renewable_profiles_ID0000075",
+            "build_renewable_profiles_ID0000076",
+            "build_powerplants_ID0000082",
+            "cluster_electricity_demand_ID0000088",
+            "time_aggregation_ID0000091"
+          ],
+          "children": [
+            "solve_network_ID0000108"
+          ],
+          "inputFiles": [
+            "resources/yield_00005/profile_solar.nc",
+            "resources/yield_00005/profile_solar-hsat.nc",
+            "resources/yield_00005/profile_onwind.nc",
+            "resources/yield_00005/profile_offwind-ac.nc",
+            "resources/yield_00005/profile_offwind-dc.nc",
+            "resources/yield_00005/profile_offwind-float.nc",
+            "resources/yield_00005/regions_by_class_offwind-float.geojson",
+            "resources/yield_00005/regions_by_class_solar-hsat.geojson",
+            "resources/yield_00005/regions_by_class_solar.geojson",
+            "resources/yield_00005/regions_by_class_onwind.geojson",
+            "resources/yield_00005/regions_by_class_offwind-dc.geojson",
+            "resources/yield_00005/regions_by_class_offwind-ac.geojson",
+            "data/nuclear_p_max_pu.csv",
+            "resources/yield_00005/costs_2050_processed.csv",
+            "resources/powerplants.csv",
+            "data/hydro_capacities.csv",
+            "data/unit_commitment.csv",
+            "resources/co2_price.csv",
+            "resources/electricity_demand.nc",
+            "resources/yield_00005/snapshot_weightings.csv",
+            "resources/networks/clustered.nc",
+            "resources/yield_00005/solar_rooftop_potentials.csv",
+            "scripts/add_electricity.py",
+            "scripts/add_existing_baseyear.py",
+            "scripts/add_brownfield.py",
+            "scripts/prepare_network.py",
+            "scripts/prepare_perfect_foresight.py",
+            "scripts/prepare_sector_network.py",
+            "scripts/_helpers.py"
+          ],
+          "outputFiles": [
+            "resources/yield_00005/networks/composed_2050.nc"
+          ]
+        },
+        {
+          "name": "time_aggregation_ID0000093",
+          "id": "time_aggregation_ID0000093",
+          "parents": [
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000034",
+            "build_renewable_profiles_ID0000036",
+            "build_renewable_profiles_ID0000054",
+            "build_renewable_profiles_ID0000060",
+            "build_renewable_profiles_ID0000064",
+            "build_renewable_profiles_ID0000068",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "children": [
+            "compose_network_ID0000094"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/electricity_demand.nc",
+            "resources/yield_00000/profile_solar.nc",
+            "resources/yield_00000/profile_solar-hsat.nc",
+            "resources/yield_00000/profile_onwind.nc",
+            "resources/yield_00000/profile_offwind-ac.nc",
+            "resources/yield_00000/profile_offwind-dc.nc",
+            "resources/yield_00000/profile_offwind-float.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/snapshot_weightings.csv"
+          ]
+        },
+        {
+          "name": "compose_network_ID0000094",
+          "id": "compose_network_ID0000094",
+          "parents": [
+            "build_co2_prices_ID0000009",
+            "process_cost_data_ID0000024",
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000034",
+            "build_renewable_profiles_ID0000036",
+            "build_renewable_profiles_ID0000054",
+            "build_renewable_profiles_ID0000060",
+            "build_renewable_profiles_ID0000064",
+            "build_renewable_profiles_ID0000068",
+            "build_powerplants_ID0000082",
+            "build_solar_rooftop_potentials_ID0000083",
+            "cluster_electricity_demand_ID0000088",
+            "time_aggregation_ID0000093"
+          ],
+          "children": [
+            "solve_network_ID0000095"
+          ],
+          "inputFiles": [
+            "resources/yield_00000/profile_solar.nc",
+            "resources/yield_00000/profile_solar-hsat.nc",
+            "resources/yield_00000/profile_onwind.nc",
+            "resources/yield_00000/profile_offwind-ac.nc",
+            "resources/yield_00000/profile_offwind-dc.nc",
+            "resources/yield_00000/profile_offwind-float.nc",
+            "resources/yield_00000/regions_by_class_offwind-float.geojson",
+            "resources/yield_00000/regions_by_class_solar-hsat.geojson",
+            "resources/yield_00000/regions_by_class_solar.geojson",
+            "resources/yield_00000/regions_by_class_onwind.geojson",
+            "resources/yield_00000/regions_by_class_offwind-dc.geojson",
+            "resources/yield_00000/regions_by_class_offwind-ac.geojson",
+            "data/nuclear_p_max_pu.csv",
+            "resources/yield_00000/costs_2050_processed.csv",
+            "resources/powerplants.csv",
+            "data/hydro_capacities.csv",
+            "data/unit_commitment.csv",
+            "resources/co2_price.csv",
+            "resources/electricity_demand.nc",
+            "resources/yield_00000/snapshot_weightings.csv",
+            "resources/networks/clustered.nc",
+            "resources/yield_00000/solar_rooftop_potentials.csv",
+            "scripts/add_electricity.py",
+            "scripts/add_existing_baseyear.py",
+            "scripts/add_brownfield.py",
+            "scripts/prepare_network.py",
+            "scripts/prepare_perfect_foresight.py",
+            "scripts/prepare_sector_network.py",
+            "scripts/_helpers.py"
+          ],
+          "outputFiles": [
+            "resources/yield_00000/networks/composed_2050.nc"
+          ]
+        },
+        {
+          "name": "solve_network_ID0000095",
+          "id": "solve_network_ID0000095",
+          "parents": [
+            "compose_network_ID0000094"
+          ],
+          "children": [],
+          "inputFiles": [
+            "resources/yield_00000/networks/composed_2050.nc"
+          ],
+          "outputFiles": [
+            "results/yield_00000/networks/solved_2050.nc",
+            "results/yield_00000/models/solved_2050.nc"
+          ]
+        },
+        {
+          "name": "time_aggregation_ID0000096",
+          "id": "time_aggregation_ID0000096",
+          "parents": [
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000038",
+            "build_renewable_profiles_ID0000047",
+            "build_renewable_profiles_ID0000050",
+            "build_renewable_profiles_ID0000059",
+            "build_renewable_profiles_ID0000073",
+            "build_renewable_profiles_ID0000079",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "children": [
+            "compose_network_ID0000097"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/electricity_demand.nc",
+            "resources/yield_00002/profile_solar.nc",
+            "resources/yield_00002/profile_solar-hsat.nc",
+            "resources/yield_00002/profile_onwind.nc",
+            "resources/yield_00002/profile_offwind-ac.nc",
+            "resources/yield_00002/profile_offwind-dc.nc",
+            "resources/yield_00002/profile_offwind-float.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/snapshot_weightings.csv"
+          ]
+        },
+        {
+          "name": "compose_network_ID0000097",
+          "id": "compose_network_ID0000097",
+          "parents": [
+            "build_co2_prices_ID0000009",
+            "process_cost_data_ID0000018",
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000038",
+            "build_renewable_profiles_ID0000047",
+            "build_solar_rooftop_potentials_ID0000048",
+            "build_renewable_profiles_ID0000050",
+            "build_renewable_profiles_ID0000059",
+            "build_renewable_profiles_ID0000073",
+            "build_renewable_profiles_ID0000079",
+            "build_powerplants_ID0000082",
+            "cluster_electricity_demand_ID0000088",
+            "time_aggregation_ID0000096"
+          ],
+          "children": [
+            "solve_network_ID0000102"
+          ],
+          "inputFiles": [
+            "resources/yield_00002/profile_solar.nc",
+            "resources/yield_00002/profile_solar-hsat.nc",
+            "resources/yield_00002/profile_onwind.nc",
+            "resources/yield_00002/profile_offwind-ac.nc",
+            "resources/yield_00002/profile_offwind-dc.nc",
+            "resources/yield_00002/profile_offwind-float.nc",
+            "resources/yield_00002/regions_by_class_offwind-float.geojson",
+            "resources/yield_00002/regions_by_class_solar-hsat.geojson",
+            "resources/yield_00002/regions_by_class_solar.geojson",
+            "resources/yield_00002/regions_by_class_onwind.geojson",
+            "resources/yield_00002/regions_by_class_offwind-dc.geojson",
+            "resources/yield_00002/regions_by_class_offwind-ac.geojson",
+            "data/nuclear_p_max_pu.csv",
+            "resources/yield_00002/costs_2050_processed.csv",
+            "resources/powerplants.csv",
+            "data/hydro_capacities.csv",
+            "data/unit_commitment.csv",
+            "resources/co2_price.csv",
+            "resources/electricity_demand.nc",
+            "resources/yield_00002/snapshot_weightings.csv",
+            "resources/networks/clustered.nc",
+            "resources/yield_00002/solar_rooftop_potentials.csv",
+            "scripts/add_electricity.py",
+            "scripts/add_existing_baseyear.py",
+            "scripts/add_brownfield.py",
+            "scripts/prepare_network.py",
+            "scripts/prepare_perfect_foresight.py",
+            "scripts/prepare_sector_network.py",
+            "scripts/_helpers.py"
+          ],
+          "outputFiles": [
+            "resources/yield_00002/networks/composed_2050.nc"
+          ]
+        },
+        {
+          "name": "time_aggregation_ID0000098",
+          "id": "time_aggregation_ID0000098",
+          "parents": [
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000037",
+            "build_renewable_profiles_ID0000045",
+            "build_renewable_profiles_ID0000058",
+            "build_renewable_profiles_ID0000067",
+            "build_renewable_profiles_ID0000072",
+            "build_renewable_profiles_ID0000087",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "children": [
+            "compose_network_ID0000099"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/electricity_demand.nc",
+            "resources/yield_00003/profile_solar.nc",
+            "resources/yield_00003/profile_solar-hsat.nc",
+            "resources/yield_00003/profile_onwind.nc",
+            "resources/yield_00003/profile_offwind-ac.nc",
+            "resources/yield_00003/profile_offwind-dc.nc",
+            "resources/yield_00003/profile_offwind-float.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/snapshot_weightings.csv"
+          ]
+        },
+        {
+          "name": "compose_network_ID0000099",
+          "id": "compose_network_ID0000099",
+          "parents": [
+            "build_co2_prices_ID0000009",
+            "process_cost_data_ID0000019",
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000037",
+            "build_renewable_profiles_ID0000045",
+            "build_solar_rooftop_potentials_ID0000046",
+            "build_renewable_profiles_ID0000058",
+            "build_renewable_profiles_ID0000067",
+            "build_renewable_profiles_ID0000072",
+            "build_powerplants_ID0000082",
+            "build_renewable_profiles_ID0000087",
+            "cluster_electricity_demand_ID0000088",
+            "time_aggregation_ID0000098"
+          ],
+          "children": [
+            "solve_network_ID0000105"
+          ],
+          "inputFiles": [
+            "resources/yield_00003/profile_solar.nc",
+            "resources/yield_00003/profile_solar-hsat.nc",
+            "resources/yield_00003/profile_onwind.nc",
+            "resources/yield_00003/profile_offwind-ac.nc",
+            "resources/yield_00003/profile_offwind-dc.nc",
+            "resources/yield_00003/profile_offwind-float.nc",
+            "resources/yield_00003/regions_by_class_offwind-float.geojson",
+            "resources/yield_00003/regions_by_class_solar-hsat.geojson",
+            "resources/yield_00003/regions_by_class_solar.geojson",
+            "resources/yield_00003/regions_by_class_onwind.geojson",
+            "resources/yield_00003/regions_by_class_offwind-dc.geojson",
+            "resources/yield_00003/regions_by_class_offwind-ac.geojson",
+            "data/nuclear_p_max_pu.csv",
+            "resources/yield_00003/costs_2050_processed.csv",
+            "resources/powerplants.csv",
+            "data/hydro_capacities.csv",
+            "data/unit_commitment.csv",
+            "resources/co2_price.csv",
+            "resources/electricity_demand.nc",
+            "resources/yield_00003/snapshot_weightings.csv",
+            "resources/networks/clustered.nc",
+            "resources/yield_00003/solar_rooftop_potentials.csv",
+            "scripts/add_electricity.py",
+            "scripts/add_existing_baseyear.py",
+            "scripts/add_brownfield.py",
+            "scripts/prepare_network.py",
+            "scripts/prepare_perfect_foresight.py",
+            "scripts/prepare_sector_network.py",
+            "scripts/_helpers.py"
+          ],
+          "outputFiles": [
+            "resources/yield_00003/networks/composed_2050.nc"
+          ]
+        },
+        {
+          "name": "build_renewable_profiles_ID0000100",
+          "id": "build_renewable_profiles_ID0000100",
+          "parents": [
+            "cluster_network_ID0000026",
+            "determine_availability_matrix_ID0000035"
+          ],
+          "children": [
+            "time_aggregation_ID0000106",
+            "compose_network_ID0000112",
+            "build_solar_rooftop_potentials_ID0000101"
+          ],
+          "inputFiles": [
+            "resources/availability_matrix_solar.nc",
+            "resources/onshore_regions.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/profile_solar.nc",
+            "resources/yield_00007/regions_by_class_solar.geojson"
+          ]
+        },
+        {
+          "name": "build_solar_rooftop_potentials_ID0000101",
+          "id": "build_solar_rooftop_potentials_ID0000101",
+          "parents": [
+            "build_population_layouts_ID0000010",
+            "build_renewable_profiles_ID0000100"
+          ],
+          "children": [
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/pop_layout_total.nc",
+            "resources/yield_00007/regions_by_class_solar.geojson",
+            "data/cutout/archive/v1.0/be-03-2013-era5.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/solar_rooftop_potentials.csv"
+          ]
+        },
+        {
+          "name": "solve_network_ID0000102",
+          "id": "solve_network_ID0000102",
+          "parents": [
+            "compose_network_ID0000097"
+          ],
+          "children": [],
+          "inputFiles": [
+            "resources/yield_00002/networks/composed_2050.nc"
+          ],
+          "outputFiles": [
+            "results/yield_00002/networks/solved_2050.nc",
+            "results/yield_00002/models/solved_2050.nc"
+          ]
+        },
+        {
+          "name": "compose_network_ID0000103",
+          "id": "compose_network_ID0000103",
+          "parents": [
+            "build_co2_prices_ID0000009",
+            "process_cost_data_ID0000020",
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000033",
+            "build_renewable_profiles_ID0000043",
+            "build_solar_rooftop_potentials_ID0000044",
+            "build_renewable_profiles_ID0000053",
+            "build_renewable_profiles_ID0000057",
+            "build_renewable_profiles_ID0000071",
+            "build_renewable_profiles_ID0000077",
+            "build_powerplants_ID0000082",
+            "cluster_electricity_demand_ID0000088",
+            "time_aggregation_ID0000089"
+          ],
+          "children": [
+            "solve_network_ID0000104"
+          ],
+          "inputFiles": [
+            "resources/yield_00004/profile_solar.nc",
+            "resources/yield_00004/profile_solar-hsat.nc",
+            "resources/yield_00004/profile_onwind.nc",
+            "resources/yield_00004/profile_offwind-ac.nc",
+            "resources/yield_00004/profile_offwind-dc.nc",
+            "resources/yield_00004/profile_offwind-float.nc",
+            "resources/yield_00004/regions_by_class_offwind-float.geojson",
+            "resources/yield_00004/regions_by_class_solar-hsat.geojson",
+            "resources/yield_00004/regions_by_class_solar.geojson",
+            "resources/yield_00004/regions_by_class_onwind.geojson",
+            "resources/yield_00004/regions_by_class_offwind-dc.geojson",
+            "resources/yield_00004/regions_by_class_offwind-ac.geojson",
+            "data/nuclear_p_max_pu.csv",
+            "resources/yield_00004/costs_2050_processed.csv",
+            "resources/powerplants.csv",
+            "data/hydro_capacities.csv",
+            "data/unit_commitment.csv",
+            "resources/co2_price.csv",
+            "resources/electricity_demand.nc",
+            "resources/yield_00004/snapshot_weightings.csv",
+            "resources/networks/clustered.nc",
+            "resources/yield_00004/solar_rooftop_potentials.csv",
+            "scripts/add_electricity.py",
+            "scripts/add_existing_baseyear.py",
+            "scripts/add_brownfield.py",
+            "scripts/prepare_network.py",
+            "scripts/prepare_perfect_foresight.py",
+            "scripts/prepare_sector_network.py",
+            "scripts/_helpers.py"
+          ],
+          "outputFiles": [
+            "resources/yield_00004/networks/composed_2050.nc"
+          ]
+        },
+        {
+          "name": "solve_network_ID0000104",
+          "id": "solve_network_ID0000104",
+          "parents": [
+            "compose_network_ID0000103"
+          ],
+          "children": [],
+          "inputFiles": [
+            "resources/yield_00004/networks/composed_2050.nc"
+          ],
+          "outputFiles": [
+            "results/yield_00004/networks/solved_2050.nc",
+            "results/yield_00004/models/solved_2050.nc"
+          ]
+        },
+        {
+          "name": "solve_network_ID0000105",
+          "id": "solve_network_ID0000105",
+          "parents": [
+            "compose_network_ID0000099"
+          ],
+          "children": [],
+          "inputFiles": [
+            "resources/yield_00003/networks/composed_2050.nc"
+          ],
+          "outputFiles": [
+            "results/yield_00003/networks/solved_2050.nc",
+            "results/yield_00003/models/solved_2050.nc"
+          ]
+        },
+        {
+          "name": "time_aggregation_ID0000106",
+          "id": "time_aggregation_ID0000106",
+          "parents": [
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000031",
+            "build_renewable_profiles_ID0000040",
+            "build_renewable_profiles_ID0000062",
+            "build_renewable_profiles_ID0000074",
+            "build_renewable_profiles_ID0000078",
+            "cluster_electricity_demand_ID0000088",
+            "build_renewable_profiles_ID0000100"
+          ],
+          "children": [
+            "compose_network_ID0000112"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/electricity_demand.nc",
+            "resources/yield_00007/profile_solar.nc",
+            "resources/yield_00007/profile_solar-hsat.nc",
+            "resources/yield_00007/profile_onwind.nc",
+            "resources/yield_00007/profile_offwind-ac.nc",
+            "resources/yield_00007/profile_offwind-dc.nc",
+            "resources/yield_00007/profile_offwind-float.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/snapshot_weightings.csv"
+          ]
+        },
+        {
+          "name": "compose_network_ID0000107",
+          "id": "compose_network_ID0000107",
+          "parents": [
+            "build_co2_prices_ID0000009",
+            "process_cost_data_ID0000025",
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000039",
+            "build_renewable_profiles_ID0000051",
+            "build_renewable_profiles_ID0000065",
+            "build_renewable_profiles_ID0000066",
+            "build_powerplants_ID0000082",
+            "build_renewable_profiles_ID0000084",
+            "build_solar_rooftop_potentials_ID0000085",
+            "build_renewable_profiles_ID0000086",
+            "cluster_electricity_demand_ID0000088",
+            "time_aggregation_ID0000090"
+          ],
+          "children": [
+            "solve_network_ID0000114"
+          ],
+          "inputFiles": [
+            "resources/yield_00006/profile_solar.nc",
+            "resources/yield_00006/profile_solar-hsat.nc",
+            "resources/yield_00006/profile_onwind.nc",
+            "resources/yield_00006/profile_offwind-ac.nc",
+            "resources/yield_00006/profile_offwind-dc.nc",
+            "resources/yield_00006/profile_offwind-float.nc",
+            "resources/yield_00006/regions_by_class_offwind-float.geojson",
+            "resources/yield_00006/regions_by_class_solar-hsat.geojson",
+            "resources/yield_00006/regions_by_class_solar.geojson",
+            "resources/yield_00006/regions_by_class_onwind.geojson",
+            "resources/yield_00006/regions_by_class_offwind-dc.geojson",
+            "resources/yield_00006/regions_by_class_offwind-ac.geojson",
+            "data/nuclear_p_max_pu.csv",
+            "resources/yield_00006/costs_2050_processed.csv",
+            "resources/powerplants.csv",
+            "data/hydro_capacities.csv",
+            "data/unit_commitment.csv",
+            "resources/co2_price.csv",
+            "resources/electricity_demand.nc",
+            "resources/yield_00006/snapshot_weightings.csv",
+            "resources/networks/clustered.nc",
+            "resources/yield_00006/solar_rooftop_potentials.csv",
+            "scripts/add_electricity.py",
+            "scripts/add_existing_baseyear.py",
+            "scripts/add_brownfield.py",
+            "scripts/prepare_network.py",
+            "scripts/prepare_perfect_foresight.py",
+            "scripts/prepare_sector_network.py",
+            "scripts/_helpers.py"
+          ],
+          "outputFiles": [
+            "resources/yield_00006/networks/composed_2050.nc"
+          ]
+        },
+        {
+          "name": "solve_network_ID0000108",
+          "id": "solve_network_ID0000108",
+          "parents": [
+            "compose_network_ID0000092"
+          ],
+          "children": [],
+          "inputFiles": [
+            "resources/yield_00005/networks/composed_2050.nc"
+          ],
+          "outputFiles": [
+            "results/yield_00005/networks/solved_2050.nc",
+            "results/yield_00005/models/solved_2050.nc"
+          ]
+        },
+        {
+          "name": "time_aggregation_ID0000109",
+          "id": "time_aggregation_ID0000109",
+          "parents": [
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000030",
+            "build_renewable_profiles_ID0000049",
+            "build_renewable_profiles_ID0000061",
+            "build_renewable_profiles_ID0000069",
+            "build_renewable_profiles_ID0000080",
+            "build_renewable_profiles_ID0000081",
+            "cluster_electricity_demand_ID0000088"
+          ],
+          "children": [
+            "compose_network_ID0000110"
+          ],
+          "inputFiles": [
+            "resources/networks/clustered.nc",
+            "resources/electricity_demand.nc",
+            "resources/yield_00001/profile_solar.nc",
+            "resources/yield_00001/profile_solar-hsat.nc",
+            "resources/yield_00001/profile_onwind.nc",
+            "resources/yield_00001/profile_offwind-ac.nc",
+            "resources/yield_00001/profile_offwind-dc.nc",
+            "resources/yield_00001/profile_offwind-float.nc"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/snapshot_weightings.csv"
+          ]
+        },
+        {
+          "name": "compose_network_ID0000110",
+          "id": "compose_network_ID0000110",
+          "parents": [
+            "build_co2_prices_ID0000009",
+            "process_cost_data_ID0000022",
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000030",
+            "build_renewable_profiles_ID0000049",
+            "build_renewable_profiles_ID0000061",
+            "build_renewable_profiles_ID0000069",
+            "build_solar_rooftop_potentials_ID0000070",
+            "build_renewable_profiles_ID0000080",
+            "build_renewable_profiles_ID0000081",
+            "build_powerplants_ID0000082",
+            "cluster_electricity_demand_ID0000088",
+            "time_aggregation_ID0000109"
+          ],
+          "children": [
+            "solve_network_ID0000111"
+          ],
+          "inputFiles": [
+            "resources/yield_00001/profile_solar.nc",
+            "resources/yield_00001/profile_solar-hsat.nc",
+            "resources/yield_00001/profile_onwind.nc",
+            "resources/yield_00001/profile_offwind-ac.nc",
+            "resources/yield_00001/profile_offwind-dc.nc",
+            "resources/yield_00001/profile_offwind-float.nc",
+            "resources/yield_00001/regions_by_class_offwind-float.geojson",
+            "resources/yield_00001/regions_by_class_solar-hsat.geojson",
+            "resources/yield_00001/regions_by_class_solar.geojson",
+            "resources/yield_00001/regions_by_class_onwind.geojson",
+            "resources/yield_00001/regions_by_class_offwind-dc.geojson",
+            "resources/yield_00001/regions_by_class_offwind-ac.geojson",
+            "data/nuclear_p_max_pu.csv",
+            "resources/yield_00001/costs_2050_processed.csv",
+            "resources/powerplants.csv",
+            "data/hydro_capacities.csv",
+            "data/unit_commitment.csv",
+            "resources/co2_price.csv",
+            "resources/electricity_demand.nc",
+            "resources/yield_00001/snapshot_weightings.csv",
+            "resources/networks/clustered.nc",
+            "resources/yield_00001/solar_rooftop_potentials.csv",
+            "scripts/add_electricity.py",
+            "scripts/add_existing_baseyear.py",
+            "scripts/add_brownfield.py",
+            "scripts/prepare_network.py",
+            "scripts/prepare_perfect_foresight.py",
+            "scripts/prepare_sector_network.py",
+            "scripts/_helpers.py"
+          ],
+          "outputFiles": [
+            "resources/yield_00001/networks/composed_2050.nc"
+          ]
+        },
+        {
+          "name": "solve_network_ID0000111",
+          "id": "solve_network_ID0000111",
+          "parents": [
+            "compose_network_ID0000110"
+          ],
+          "children": [],
+          "inputFiles": [
+            "resources/yield_00001/networks/composed_2050.nc"
+          ],
+          "outputFiles": [
+            "results/yield_00001/networks/solved_2050.nc",
+            "results/yield_00001/models/solved_2050.nc"
+          ]
+        },
+        {
+          "name": "compose_network_ID0000112",
+          "id": "compose_network_ID0000112",
+          "parents": [
+            "build_co2_prices_ID0000009",
+            "process_cost_data_ID0000023",
+            "cluster_network_ID0000026",
+            "build_renewable_profiles_ID0000031",
+            "build_renewable_profiles_ID0000040",
+            "build_renewable_profiles_ID0000062",
+            "build_renewable_profiles_ID0000074",
+            "build_renewable_profiles_ID0000078",
+            "build_powerplants_ID0000082",
+            "cluster_electricity_demand_ID0000088",
+            "build_renewable_profiles_ID0000100",
+            "build_solar_rooftop_potentials_ID0000101",
+            "time_aggregation_ID0000106"
+          ],
+          "children": [
+            "solve_network_ID0000113"
+          ],
+          "inputFiles": [
+            "resources/yield_00007/profile_solar.nc",
+            "resources/yield_00007/profile_solar-hsat.nc",
+            "resources/yield_00007/profile_onwind.nc",
+            "resources/yield_00007/profile_offwind-ac.nc",
+            "resources/yield_00007/profile_offwind-dc.nc",
+            "resources/yield_00007/profile_offwind-float.nc",
+            "resources/yield_00007/regions_by_class_offwind-float.geojson",
+            "resources/yield_00007/regions_by_class_solar-hsat.geojson",
+            "resources/yield_00007/regions_by_class_solar.geojson",
+            "resources/yield_00007/regions_by_class_onwind.geojson",
+            "resources/yield_00007/regions_by_class_offwind-dc.geojson",
+            "resources/yield_00007/regions_by_class_offwind-ac.geojson",
+            "data/nuclear_p_max_pu.csv",
+            "resources/yield_00007/costs_2050_processed.csv",
+            "resources/powerplants.csv",
+            "data/hydro_capacities.csv",
+            "data/unit_commitment.csv",
+            "resources/co2_price.csv",
+            "resources/electricity_demand.nc",
+            "resources/yield_00007/snapshot_weightings.csv",
+            "resources/networks/clustered.nc",
+            "resources/yield_00007/solar_rooftop_potentials.csv",
+            "scripts/add_electricity.py",
+            "scripts/add_existing_baseyear.py",
+            "scripts/add_brownfield.py",
+            "scripts/prepare_network.py",
+            "scripts/prepare_perfect_foresight.py",
+            "scripts/prepare_sector_network.py",
+            "scripts/_helpers.py"
+          ],
+          "outputFiles": [
+            "resources/yield_00007/networks/composed_2050.nc"
+          ]
+        },
+        {
+          "name": "solve_network_ID0000113",
+          "id": "solve_network_ID0000113",
+          "parents": [
+            "compose_network_ID0000112"
+          ],
+          "children": [],
+          "inputFiles": [
+            "resources/yield_00007/networks/composed_2050.nc"
+          ],
+          "outputFiles": [
+            "results/yield_00007/networks/solved_2050.nc",
+            "results/yield_00007/models/solved_2050.nc"
+          ]
+        },
+        {
+          "name": "solve_network_ID0000114",
+          "id": "solve_network_ID0000114",
+          "parents": [
+            "compose_network_ID0000107"
+          ],
+          "children": [],
+          "inputFiles": [
+            "resources/yield_00006/networks/composed_2050.nc"
+          ],
+          "outputFiles": [
+            "results/yield_00006/networks/solved_2050.nc",
+            "results/yield_00006/models/solved_2050.nc"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "id": "data/osm_boundaries/archive/unknown/XK_adm1.json",
+          "sizeInBytes": 6533957
+        },
+        {
+          "id": "data/eez/archive/v12_20231025/World_EEZ_v12_20231025_LR/eez_v12_lowres.gpkg",
+          "sizeInBytes": 17133568
+        },
+        {
+          "id": "data/osm_boundaries/build/unknown/XK_adm1.geojson",
+          "sizeInBytes": 1911880
+        },
+        {
+          "id": "data/osm_boundaries/archive/unknown/BA_adm1.json",
+          "sizeInBytes": 5839895
+        },
+        {
+          "id": "data/osm_boundaries/build/unknown/BA_adm1.geojson",
+          "sizeInBytes": 1604459
+        },
+        {
+          "id": "data/osm_boundaries/archive/unknown/MD_adm1.json",
+          "sizeInBytes": 6905194
+        },
+        {
+          "id": "data/osm_boundaries/build/unknown/MD_adm1.geojson",
+          "sizeInBytes": 1860446
+        },
+        {
+          "id": "data/ship_raster/archive/v5/shipdensity_global.zip",
+          "sizeInBytes": 534907254
+        },
+        {
+          "id": "data/cutout/archive/v1.0/be-03-2013-era5.nc",
+          "sizeInBytes": 11599919
+        },
+        {
+          "id": "resources/shipdensity_raster.tif",
+          "sizeInBytes": 3365043
+        },
+        {
+          "id": "data/osm_boundaries/archive/unknown/UA_adm1.json",
+          "sizeInBytes": 26018491
+        },
+        {
+          "id": "data/osm_boundaries/build/unknown/UA_adm1.geojson",
+          "sizeInBytes": 7189071
+        },
+        {
+          "id": "resources/offshore_shapes.geojson",
+          "sizeInBytes": 2204
+        },
+        {
+          "id": "data/opsd_electricity_demand/archive/2026-02-02/electricity_demand_opsd_raw.csv",
+          "sizeInBytes": 45406938
+        },
+        {
+          "id": "data/neso_electricity_demand/archive/2026-02-02/electricity_demand_neso_raw.csv",
+          "sizeInBytes": 7460692
+        },
+        {
+          "id": "data/entsoe_electricity_demand/archive/2026-02-02/electricity_demand_entsoe_raw.csv",
+          "sizeInBytes": 28816465
+        },
+        {
+          "id": "data/synthetic_electricity_demand/primary/v2/load_synthetic_raw.csv",
+          "sizeInBytes": 464620414
+        },
+        {
+          "id": "resources/electricity_demand.csv",
+          "sizeInBytes": 20588
+        },
+        {
+          "id": "data/eu_nuts2021/archive/2021-01-01/ref-nuts-2021-01m.geojson/NUTS_RG_01M_2021_4326_LEVL_3.geojson",
+          "sizeInBytes": 27873069
+        },
+        {
+          "id": "data/jrc_ardeco/archive/2021/ARDECO-SUVGDP.2021.table.csv",
+          "sizeInBytes": 1766237
+        },
+        {
+          "id": "data/jrc_ardeco/archive/2021/ARDECO-SNPTD.2021.table.csv",
+          "sizeInBytes": 1520906
+        },
+        {
+          "id": "data/gdp_per_capita/archive/2018-02-06/GDP_per_capita_PPP_1990_2015_v2.nc",
+          "sizeInBytes": 4014594
+        },
+        {
+          "id": "data/population_count/archive/2018-11-01/ppp_2019_1km_Aggregated.tif",
+          "sizeInBytes": 15441408
+        },
+        {
+          "id": "resources/nuts3_shapes.geojson",
+          "sizeInBytes": 356841
+        },
+        {
+          "id": "data/instrat_co2_prices/primary/unknown/prices_eu_ets_all.csv",
+          "sizeInBytes": 132357
+        },
+        {
+          "id": "resources/co2_price.csv",
+          "sizeInBytes": 4893109
+        },
+        {
+          "id": "data/worldbank_urban_population/archive/2025-08-14/API_SP.URB.TOTL.IN.ZS_DS2_en_csv_v2.csv",
+          "sizeInBytes": 204965
+        },
+        {
+          "id": "resources/pop_layout_total.nc",
+          "sizeInBytes": 11804
+        },
+        {
+          "id": "resources/pop_layout_urban.nc",
+          "sizeInBytes": 11804
+        },
+        {
+          "id": "resources/pop_layout_rural.nc",
+          "sizeInBytes": 11804
+        },
+        {
+          "id": "resources/country_shapes.geojson",
+          "sizeInBytes": 59191
+        },
+        {
+          "id": "resources/europe_shape.geojson",
+          "sizeInBytes": 55299
+        },
+        {
+          "id": "data/osm/archive/0.8/converters.csv",
+          "sizeInBytes": 9280
+        },
+        {
+          "id": "data/osm/archive/0.8/transformers.csv",
+          "sizeInBytes": 122237
+        },
+        {
+          "id": "data/osm/archive/0.8/links.csv",
+          "sizeInBytes": 327644
+        },
+        {
+          "id": "data/osm/archive/0.8/lines.csv",
+          "sizeInBytes": 20070614
+        },
+        {
+          "id": "data/osm/archive/0.8/buses.csv",
+          "sizeInBytes": 825369
+        },
+        {
+          "id": "resources/networks/base.nc",
+          "sizeInBytes": 363263
+        },
+        {
+          "id": "resources/onshore_regions_base.geojson",
+          "sizeInBytes": 92396
+        },
+        {
+          "id": "resources/offshore_regions_base.geojson",
+          "sizeInBytes": 4789
+        },
+        {
+          "id": "resources/admin_shapes.geojson",
+          "sizeInBytes": 59260
+        },
+        {
+          "id": "data/transmission_projects/tyndp2020",
+          "sizeInBytes": 65049
+        },
+        {
+          "id": "data/transmission_projects/nep",
+          "sizeInBytes": 11876
+        },
+        {
+          "id": "data/transmission_projects/manual",
+          "sizeInBytes": 5672
+        },
+        {
+          "id": "resources/transmission_projects/new_lines.csv",
+          "sizeInBytes": 533
+        },
+        {
+          "id": "resources/transmission_projects/new_links.csv",
+          "sizeInBytes": 3
+        },
+        {
+          "id": "resources/transmission_projects/adjust_lines.csv",
+          "sizeInBytes": 3
+        },
+        {
+          "id": "resources/transmission_projects/adjust_links.csv",
+          "sizeInBytes": 3
+        },
+        {
+          "id": "resources/transmission_projects/new_buses.csv",
+          "sizeInBytes": 3
+        },
+        {
+          "id": "resources/dlr.nc",
+          "sizeInBytes": 436802
+        },
+        {
+          "id": "resources/networks/base_extended.nc",
+          "sizeInBytes": 380348
+        },
+        {
+          "id": "resources/networks/simplified.nc",
+          "sizeInBytes": 195383
+        },
+        {
+          "id": "resources/onshore_regions_simplified.geojson",
+          "sizeInBytes": 79481
+        },
+        {
+          "id": "resources/offshore_regions_simplified.geojson",
+          "sizeInBytes": 2624
+        },
+        {
+          "id": "resources/busmap_simplify_network.csv",
+          "sizeInBytes": 2952
+        },
+        {
+          "id": "data/jrc_energy_atlas/archive/2026-02-16/electricity_tot_demand_2019.tif",
+          "sizeInBytes": 14609856
+        },
+        {
+          "id": "data/desnz_electricity_consumption/archive/2026-02-16/Subnational_electricity_consumption_statistics_2005-2024.xlsx",
+          "sizeInBytes": 2103254
+        },
+        {
+          "id": "data/ons_lad/archive/may-2024/Local_Authority_Districts_May_2024_Boundaries__UK_BSC.geojson",
+          "sizeInBytes": 2746070
+        },
+        {
+          "id": "resources/electricity_demand_simplified.nc",
+          "sizeInBytes": 86392
+        },
+        {
+          "id": "data/costs/archive/v0.16.0/costs_2050.csv",
+          "sizeInBytes": 294255
+        },
+        {
+          "id": "data/custom_costs.csv",
+          "sizeInBytes": 1366
+        },
+        {
+          "id": "resources/yield_00002/costs_2050_processed.csv",
+          "sizeInBytes": 47886
+        },
+        {
+          "id": "resources/yield_00003/costs_2050_processed.csv",
+          "sizeInBytes": 47886
+        },
+        {
+          "id": "resources/yield_00004/costs_2050_processed.csv",
+          "sizeInBytes": 47886
+        },
+        {
+          "id": "resources/yield_00005/costs_2050_processed.csv",
+          "sizeInBytes": 47886
+        },
+        {
+          "id": "resources/yield_00001/costs_2050_processed.csv",
+          "sizeInBytes": 47886
+        },
+        {
+          "id": "resources/yield_00007/costs_2050_processed.csv",
+          "sizeInBytes": 47886
+        },
+        {
+          "id": "resources/yield_00000/costs_2050_processed.csv",
+          "sizeInBytes": 47886
+        },
+        {
+          "id": "resources/yield_00006/costs_2050_processed.csv",
+          "sizeInBytes": 47886
+        },
+        {
+          "id": "resources/networks/clustered.nc",
+          "sizeInBytes": 151609
+        },
+        {
+          "id": "resources/onshore_regions.geojson",
+          "sizeInBytes": 70688
+        },
+        {
+          "id": "resources/offshore_regions.geojson",
+          "sizeInBytes": 2587
+        },
+        {
+          "id": "resources/busmap_cluster_network.csv",
+          "sizeInBytes": 1047
+        },
+        {
+          "id": "resources/linemap_cluster_network.csv",
+          "sizeInBytes": 619
+        },
+        {
+          "id": "data/corine/archive/v18_5/corine.tif",
+          "sizeInBytes": 74290397
+        },
+        {
+          "id": "data/natura/archive/2025-08-15/natura.tiff",
+          "sizeInBytes": 27852863
+        },
+        {
+          "id": "resources/availability_matrix_offwind-ac.nc",
+          "sizeInBytes": 11288
+        },
+        {
+          "id": "resources/availability_matrix_offwind-dc.nc",
+          "sizeInBytes": 11288
+        },
+        {
+          "id": "resources/availability_matrix_offwind-float.nc",
+          "sizeInBytes": 11288
+        },
+        {
+          "id": "resources/yield_00001/profile_offwind-float.nc",
+          "sizeInBytes": 23526
+        },
+        {
+          "id": "resources/yield_00001/regions_by_class_offwind-float.geojson",
+          "sizeInBytes": 2610
+        },
+        {
+          "id": "resources/yield_00007/profile_offwind-float.nc",
+          "sizeInBytes": 23526
+        },
+        {
+          "id": "resources/yield_00007/regions_by_class_offwind-float.geojson",
+          "sizeInBytes": 2610
+        },
+        {
+          "id": "resources/yield_00005/profile_offwind-dc.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00005/regions_by_class_offwind-dc.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00004/profile_offwind-dc.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00004/regions_by_class_offwind-dc.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00000/profile_offwind-float.nc",
+          "sizeInBytes": 23526
+        },
+        {
+          "id": "resources/yield_00000/regions_by_class_offwind-float.geojson",
+          "sizeInBytes": 2610
+        },
+        {
+          "id": "resources/availability_matrix_solar.nc",
+          "sizeInBytes": 45000
+        },
+        {
+          "id": "resources/yield_00000/profile_solar.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00000/regions_by_class_solar.geojson",
+          "sizeInBytes": 70830
+        },
+        {
+          "id": "resources/yield_00003/profile_offwind-dc.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00003/regions_by_class_offwind-dc.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00002/profile_offwind-dc.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00002/regions_by_class_offwind-dc.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00006/profile_offwind-float.nc",
+          "sizeInBytes": 23526
+        },
+        {
+          "id": "resources/yield_00006/regions_by_class_offwind-float.geojson",
+          "sizeInBytes": 2610
+        },
+        {
+          "id": "resources/yield_00007/profile_offwind-dc.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00007/regions_by_class_offwind-dc.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00005/profile_solar.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00005/regions_by_class_solar.geojson",
+          "sizeInBytes": 70830
+        },
+        {
+          "id": "resources/yield_00005/solar_rooftop_potentials.csv",
+          "sizeInBytes": 440
+        },
+        {
+          "id": "resources/yield_00004/profile_solar.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00004/regions_by_class_solar.geojson",
+          "sizeInBytes": 70830
+        },
+        {
+          "id": "resources/yield_00004/solar_rooftop_potentials.csv",
+          "sizeInBytes": 440
+        },
+        {
+          "id": "resources/yield_00003/profile_solar.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00003/regions_by_class_solar.geojson",
+          "sizeInBytes": 70830
+        },
+        {
+          "id": "resources/yield_00003/solar_rooftop_potentials.csv",
+          "sizeInBytes": 440
+        },
+        {
+          "id": "resources/yield_00002/profile_solar.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00002/regions_by_class_solar.geojson",
+          "sizeInBytes": 70830
+        },
+        {
+          "id": "resources/yield_00002/solar_rooftop_potentials.csv",
+          "sizeInBytes": 440
+        },
+        {
+          "id": "resources/yield_00001/profile_offwind-dc.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00001/regions_by_class_offwind-dc.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00002/profile_offwind-ac.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00002/regions_by_class_offwind-ac.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00006/profile_offwind-dc.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00006/regions_by_class_offwind-dc.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00005/profile_offwind-ac.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00005/regions_by_class_offwind-ac.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00004/profile_offwind-ac.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00004/regions_by_class_offwind-ac.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00000/profile_offwind-ac.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00000/regions_by_class_offwind-ac.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/availability_matrix_solar-hsat.nc",
+          "sizeInBytes": 45000
+        },
+        {
+          "id": "resources/yield_00005/profile_solar-hsat.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00005/regions_by_class_solar-hsat.geojson",
+          "sizeInBytes": 70835
+        },
+        {
+          "id": "resources/yield_00004/profile_solar-hsat.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00004/regions_by_class_solar-hsat.geojson",
+          "sizeInBytes": 70835
+        },
+        {
+          "id": "resources/yield_00003/profile_solar-hsat.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00003/regions_by_class_solar-hsat.geojson",
+          "sizeInBytes": 70835
+        },
+        {
+          "id": "resources/yield_00002/profile_solar-hsat.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00002/regions_by_class_solar-hsat.geojson",
+          "sizeInBytes": 70835
+        },
+        {
+          "id": "resources/yield_00000/profile_solar-hsat.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00000/regions_by_class_solar-hsat.geojson",
+          "sizeInBytes": 70835
+        },
+        {
+          "id": "resources/yield_00001/profile_solar-hsat.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00001/regions_by_class_solar-hsat.geojson",
+          "sizeInBytes": 70835
+        },
+        {
+          "id": "resources/yield_00007/profile_solar-hsat.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00007/regions_by_class_solar-hsat.geojson",
+          "sizeInBytes": 70835
+        },
+        {
+          "id": "resources/availability_matrix_onwind.nc",
+          "sizeInBytes": 45000
+        },
+        {
+          "id": "resources/yield_00000/profile_onwind.nc",
+          "sizeInBytes": 106854
+        },
+        {
+          "id": "resources/yield_00000/regions_by_class_onwind.geojson",
+          "sizeInBytes": 70831
+        },
+        {
+          "id": "resources/yield_00006/profile_onwind.nc",
+          "sizeInBytes": 106854
+        },
+        {
+          "id": "resources/yield_00006/regions_by_class_onwind.geojson",
+          "sizeInBytes": 70831
+        },
+        {
+          "id": "resources/yield_00006/profile_solar-hsat.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00006/regions_by_class_solar-hsat.geojson",
+          "sizeInBytes": 70835
+        },
+        {
+          "id": "resources/yield_00003/profile_offwind-float.nc",
+          "sizeInBytes": 23526
+        },
+        {
+          "id": "resources/yield_00003/regions_by_class_offwind-float.geojson",
+          "sizeInBytes": 2610
+        },
+        {
+          "id": "resources/yield_00000/profile_offwind-dc.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00000/regions_by_class_offwind-dc.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00001/profile_solar.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00001/regions_by_class_solar.geojson",
+          "sizeInBytes": 70830
+        },
+        {
+          "id": "resources/yield_00001/solar_rooftop_potentials.csv",
+          "sizeInBytes": 440
+        },
+        {
+          "id": "resources/yield_00004/profile_onwind.nc",
+          "sizeInBytes": 106854
+        },
+        {
+          "id": "resources/yield_00004/regions_by_class_onwind.geojson",
+          "sizeInBytes": 70831
+        },
+        {
+          "id": "resources/yield_00003/profile_onwind.nc",
+          "sizeInBytes": 106854
+        },
+        {
+          "id": "resources/yield_00003/regions_by_class_onwind.geojson",
+          "sizeInBytes": 70831
+        },
+        {
+          "id": "resources/yield_00002/profile_onwind.nc",
+          "sizeInBytes": 106854
+        },
+        {
+          "id": "resources/yield_00002/regions_by_class_onwind.geojson",
+          "sizeInBytes": 70831
+        },
+        {
+          "id": "resources/yield_00007/profile_offwind-ac.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00007/regions_by_class_offwind-ac.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00005/profile_onwind.nc",
+          "sizeInBytes": 106854
+        },
+        {
+          "id": "resources/yield_00005/regions_by_class_onwind.geojson",
+          "sizeInBytes": 70831
+        },
+        {
+          "id": "resources/yield_00005/profile_offwind-float.nc",
+          "sizeInBytes": 23526
+        },
+        {
+          "id": "resources/yield_00005/regions_by_class_offwind-float.geojson",
+          "sizeInBytes": 2610
+        },
+        {
+          "id": "resources/yield_00004/profile_offwind-float.nc",
+          "sizeInBytes": 23526
+        },
+        {
+          "id": "resources/yield_00004/regions_by_class_offwind-float.geojson",
+          "sizeInBytes": 2610
+        },
+        {
+          "id": "resources/yield_00007/profile_onwind.nc",
+          "sizeInBytes": 106854
+        },
+        {
+          "id": "resources/yield_00007/regions_by_class_onwind.geojson",
+          "sizeInBytes": 70831
+        },
+        {
+          "id": "resources/yield_00002/profile_offwind-float.nc",
+          "sizeInBytes": 23526
+        },
+        {
+          "id": "resources/yield_00002/regions_by_class_offwind-float.geojson",
+          "sizeInBytes": 2610
+        },
+        {
+          "id": "resources/yield_00001/profile_onwind.nc",
+          "sizeInBytes": 106854
+        },
+        {
+          "id": "resources/yield_00001/regions_by_class_onwind.geojson",
+          "sizeInBytes": 70831
+        },
+        {
+          "id": "resources/yield_00001/profile_offwind-ac.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00001/regions_by_class_offwind-ac.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "data/powerplants/archive/0.9.1/powerplants.csv",
+          "sizeInBytes": 39779419
+        },
+        {
+          "id": "resources/powerplants.csv",
+          "sizeInBytes": 50403
+        },
+        {
+          "id": "resources/yield_00000/solar_rooftop_potentials.csv",
+          "sizeInBytes": 440
+        },
+        {
+          "id": "resources/yield_00006/profile_solar.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00006/regions_by_class_solar.geojson",
+          "sizeInBytes": 70830
+        },
+        {
+          "id": "resources/yield_00006/solar_rooftop_potentials.csv",
+          "sizeInBytes": 440
+        },
+        {
+          "id": "resources/yield_00006/profile_offwind-ac.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00006/regions_by_class_offwind-ac.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/yield_00003/profile_offwind-ac.nc",
+          "sizeInBytes": 23523
+        },
+        {
+          "id": "resources/yield_00003/regions_by_class_offwind-ac.geojson",
+          "sizeInBytes": 2607
+        },
+        {
+          "id": "resources/electricity_demand.nc",
+          "sizeInBytes": 48919
+        },
+        {
+          "id": "resources/yield_00004/snapshot_weightings.csv",
+          "sizeInBytes": 23845
+        },
+        {
+          "id": "resources/yield_00006/snapshot_weightings.csv",
+          "sizeInBytes": 23845
+        },
+        {
+          "id": "resources/yield_00005/snapshot_weightings.csv",
+          "sizeInBytes": 23845
+        },
+        {
+          "id": "data/nuclear_p_max_pu.csv",
+          "sizeInBytes": 1573
+        },
+        {
+          "id": "data/hydro_capacities.csv",
+          "sizeInBytes": 691
+        },
+        {
+          "id": "data/unit_commitment.csv",
+          "sizeInBytes": 293
+        },
+        {
+          "id": "scripts/add_electricity.py",
+          "sizeInBytes": 45502
+        },
+        {
+          "id": "scripts/add_existing_baseyear.py",
+          "sizeInBytes": 43575
+        },
+        {
+          "id": "scripts/add_brownfield.py",
+          "sizeInBytes": 18998
+        },
+        {
+          "id": "scripts/prepare_network.py",
+          "sizeInBytes": 17725
+        },
+        {
+          "id": "scripts/prepare_perfect_foresight.py",
+          "sizeInBytes": 16979
+        },
+        {
+          "id": "scripts/prepare_sector_network.py",
+          "sizeInBytes": 266498
+        },
+        {
+          "id": "scripts/_helpers.py",
+          "sizeInBytes": 34199
+        },
+        {
+          "id": "resources/yield_00005/networks/composed_2050.nc",
+          "sizeInBytes": 505478
+        },
+        {
+          "id": "resources/yield_00000/snapshot_weightings.csv",
+          "sizeInBytes": 23845
+        },
+        {
+          "id": "resources/yield_00000/networks/composed_2050.nc",
+          "sizeInBytes": 504823
+        },
+        {
+          "id": "results/yield_00000/networks/solved_2050.nc",
+          "sizeInBytes": 1107001
+        },
+        {
+          "id": "results/yield_00000/models/solved_2050.nc",
+          "sizeInBytes": 14881798
+        },
+        {
+          "id": "resources/yield_00002/snapshot_weightings.csv",
+          "sizeInBytes": 23845
+        },
+        {
+          "id": "resources/yield_00002/networks/composed_2050.nc",
+          "sizeInBytes": 500702
+        },
+        {
+          "id": "resources/yield_00003/snapshot_weightings.csv",
+          "sizeInBytes": 23845
+        },
+        {
+          "id": "resources/yield_00003/networks/composed_2050.nc",
+          "sizeInBytes": 504298
+        },
+        {
+          "id": "resources/yield_00007/profile_solar.nc",
+          "sizeInBytes": 106767
+        },
+        {
+          "id": "resources/yield_00007/regions_by_class_solar.geojson",
+          "sizeInBytes": 70830
+        },
+        {
+          "id": "resources/yield_00007/solar_rooftop_potentials.csv",
+          "sizeInBytes": 440
+        },
+        {
+          "id": "results/yield_00002/networks/solved_2050.nc",
+          "sizeInBytes": 1105641
+        },
+        {
+          "id": "results/yield_00002/models/solved_2050.nc",
+          "sizeInBytes": 14885320
+        },
+        {
+          "id": "resources/yield_00004/networks/composed_2050.nc",
+          "sizeInBytes": 501039
+        },
+        {
+          "id": "results/yield_00004/networks/solved_2050.nc",
+          "sizeInBytes": 1100430
+        },
+        {
+          "id": "results/yield_00004/models/solved_2050.nc",
+          "sizeInBytes": 14897653
+        },
+        {
+          "id": "results/yield_00003/networks/solved_2050.nc",
+          "sizeInBytes": 1108402
+        },
+        {
+          "id": "results/yield_00003/models/solved_2050.nc",
+          "sizeInBytes": 14872521
+        },
+        {
+          "id": "resources/yield_00007/snapshot_weightings.csv",
+          "sizeInBytes": 23845
+        },
+        {
+          "id": "resources/yield_00006/networks/composed_2050.nc",
+          "sizeInBytes": 505938
+        },
+        {
+          "id": "results/yield_00005/networks/solved_2050.nc",
+          "sizeInBytes": 1109618
+        },
+        {
+          "id": "results/yield_00005/models/solved_2050.nc",
+          "sizeInBytes": 14895090
+        },
+        {
+          "id": "resources/yield_00001/snapshot_weightings.csv",
+          "sizeInBytes": 23845
+        },
+        {
+          "id": "resources/yield_00001/networks/composed_2050.nc",
+          "sizeInBytes": 503571
+        },
+        {
+          "id": "results/yield_00001/networks/solved_2050.nc",
+          "sizeInBytes": 1105211
+        },
+        {
+          "id": "results/yield_00001/models/solved_2050.nc",
+          "sizeInBytes": 14887357
+        },
+        {
+          "id": "resources/yield_00007/networks/composed_2050.nc",
+          "sizeInBytes": 501772
+        },
+        {
+          "id": "results/yield_00007/networks/solved_2050.nc",
+          "sizeInBytes": 1105150
+        },
+        {
+          "id": "results/yield_00007/models/solved_2050.nc",
+          "sizeInBytes": 14878367
+        },
+        {
+          "id": "results/yield_00006/networks/solved_2050.nc",
+          "sizeInBytes": 1125862
+        },
+        {
+          "id": "results/yield_00006/models/solved_2050.nc",
+          "sizeInBytes": 14888141
+        }
+      ],
+      "metrics": {
+        "numberOfTasks": 114,
+        "numberOfFiles": 231,
+        "sumOfFileSizesInBytes": 1550758882,
+        "numberOfLevels": 14,
+        "minimumWidth": 1,
+        "maximumWidth": 48
+      }
+    },
+    "execution": {
+      "makespanInSeconds": 7376.31221,
+      "executedAt": "2026-12-15T18:55:38.339557+00:00",
+      "tasks": [
+        {
+          "id": "build_osm_boundaries_ID0000001",
+          "runtimeInSeconds": 4.313281,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:55:40.367792+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_osm_boundaries_ID0000002",
+          "runtimeInSeconds": 4.684873,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:55:44.709255+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_osm_boundaries_ID0000003",
+          "runtimeInSeconds": 4.852363,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:55:49.426303+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_ship_raster_ID0000004",
+          "runtimeInSeconds": 36.521393,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:55:54.303702+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_osm_boundaries_ID0000005",
+          "runtimeInSeconds": 5.816136,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:56:30.860592+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_offshore_shapes_ID0000006",
+          "runtimeInSeconds": 4.018643,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:56:36.710302+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_electricity_demand_ID0000007",
+          "runtimeInSeconds": 10.814058,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:56:40.767116+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_nuts3_shapes_ID0000008",
+          "runtimeInSeconds": 81.770243,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:56:51.614308+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_co2_prices_ID0000009",
+          "runtimeInSeconds": 4.086243,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:13.416194+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_population_layouts_ID0000010",
+          "runtimeInSeconds": 5.179142,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:17.532983+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_shapes_ID0000011",
+          "runtimeInSeconds": 3.890109,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:22.734910+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "base_network_ID0000012",
+          "runtimeInSeconds": 9.334675,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:26.662500+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_transmission_projects_ID0000013",
+          "runtimeInSeconds": 5.154384,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:36.028483+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_line_rating_ID0000014",
+          "runtimeInSeconds": 5.068868,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:41.209385+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "add_transmission_projects_and_dlr_ID0000015",
+          "runtimeInSeconds": 5.091135,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:46.304526+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "simplify_network_ID0000016",
+          "runtimeInSeconds": 4.986446,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:51.424279+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_electricity_demand_base_ID0000017",
+          "runtimeInSeconds": 6.531695,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:58:56.446308+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "process_cost_data_ID0000018",
+          "runtimeInSeconds": 4.859884,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:03.007261+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "process_cost_data_ID0000019",
+          "runtimeInSeconds": 4.858634,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:07.903249+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "process_cost_data_ID0000020",
+          "runtimeInSeconds": 4.85248,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:12.787350+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "process_cost_data_ID0000021",
+          "runtimeInSeconds": 4.849628,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:17.677124+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "process_cost_data_ID0000022",
+          "runtimeInSeconds": 4.856834,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:22.557223+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "process_cost_data_ID0000023",
+          "runtimeInSeconds": 4.848725,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:27.448966+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "process_cost_data_ID0000024",
+          "runtimeInSeconds": 4.84183,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:32.332350+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "process_cost_data_ID0000025",
+          "runtimeInSeconds": 4.864937,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:37.208757+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "cluster_network_ID0000026",
+          "runtimeInSeconds": 7.171049,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:42.109021+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "determine_availability_matrix_ID0000027",
+          "runtimeInSeconds": 7.822227,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:49.307120+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "determine_availability_matrix_ID0000028",
+          "runtimeInSeconds": 7.835997,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T18:59:57.176059+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "determine_availability_matrix_ID0000029",
+          "runtimeInSeconds": 7.782982,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:05.051804+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000030",
+          "runtimeInSeconds": 4.264625,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:12.884727+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000031",
+          "runtimeInSeconds": 4.255658,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:17.184404+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000032",
+          "runtimeInSeconds": 4.275905,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:21.476732+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000033",
+          "runtimeInSeconds": 4.274593,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:25.790913+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000034",
+          "runtimeInSeconds": 4.253976,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:30.096116+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "determine_availability_matrix_ID0000035",
+          "runtimeInSeconds": 8.355074,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:34.386687+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000036",
+          "runtimeInSeconds": 4.532728,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:42.787770+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000037",
+          "runtimeInSeconds": 4.279237,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:47.357743+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000038",
+          "runtimeInSeconds": 4.284835,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:51.679447+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000039",
+          "runtimeInSeconds": 4.236656,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:00:56.002110+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000040",
+          "runtimeInSeconds": 4.292488,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:00.276711+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000041",
+          "runtimeInSeconds": 4.543677,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:04.607926+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_solar_rooftop_potentials_ID0000042",
+          "runtimeInSeconds": 4.211682,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:09.188355+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000043",
+          "runtimeInSeconds": 4.536039,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:13.431025+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_solar_rooftop_potentials_ID0000044",
+          "runtimeInSeconds": 4.217538,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:18.004545+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000045",
+          "runtimeInSeconds": 4.491783,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:22.262914+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_solar_rooftop_potentials_ID0000046",
+          "runtimeInSeconds": 4.213679,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:26.790800+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000047",
+          "runtimeInSeconds": 4.530589,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:31.033276+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_solar_rooftop_potentials_ID0000048",
+          "runtimeInSeconds": 4.227089,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:35.599073+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000049",
+          "runtimeInSeconds": 4.271723,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:39.860120+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000050",
+          "runtimeInSeconds": 4.278748,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:44.172900+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000051",
+          "runtimeInSeconds": 4.272485,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:48.487929+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000052",
+          "runtimeInSeconds": 4.27189,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:52.796167+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000053",
+          "runtimeInSeconds": 4.301244,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:01:57.109036+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000054",
+          "runtimeInSeconds": 4.280979,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:01.448606+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "determine_availability_matrix_ID0000055",
+          "runtimeInSeconds": 8.38692,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:05.766531+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000056",
+          "runtimeInSeconds": 4.570609,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:14.192989+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000057",
+          "runtimeInSeconds": 4.582849,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:18.793251+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000058",
+          "runtimeInSeconds": 4.561569,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:23.410252+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000059",
+          "runtimeInSeconds": 4.560815,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:28.010134+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000060",
+          "runtimeInSeconds": 4.570587,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:32.606387+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000061",
+          "runtimeInSeconds": 4.572235,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:37.204062+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000062",
+          "runtimeInSeconds": 4.562091,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:41.813216+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "determine_availability_matrix_ID0000063",
+          "runtimeInSeconds": 8.650847,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:46.413378+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000064",
+          "runtimeInSeconds": 4.309105,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:55.102078+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000065",
+          "runtimeInSeconds": 4.284389,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:02:59.447058+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000066",
+          "runtimeInSeconds": 4.590496,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:03.763607+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000067",
+          "runtimeInSeconds": 4.270333,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:08.390933+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000068",
+          "runtimeInSeconds": 4.280259,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:12.697748+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000069",
+          "runtimeInSeconds": 4.514161,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:17.016739+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_solar_rooftop_potentials_ID0000070",
+          "runtimeInSeconds": 4.194798,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:21.565122+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000071",
+          "runtimeInSeconds": 4.279471,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:25.789831+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000072",
+          "runtimeInSeconds": 4.298567,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:30.104896+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000073",
+          "runtimeInSeconds": 4.287273,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:34.434681+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000074",
+          "runtimeInSeconds": 4.290213,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:38.748886+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000075",
+          "runtimeInSeconds": 4.266602,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:43.074271+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000076",
+          "runtimeInSeconds": 4.267592,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:47.366115+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000077",
+          "runtimeInSeconds": 4.265752,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:51.668006+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000078",
+          "runtimeInSeconds": 4.275565,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:03:55.959842+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000079",
+          "runtimeInSeconds": 4.267465,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:00.269331+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000080",
+          "runtimeInSeconds": 4.268465,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:04.572187+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000081",
+          "runtimeInSeconds": 4.256908,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:08.871663+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_powerplants_ID0000082",
+          "runtimeInSeconds": 14.013789,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:13.161265+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_solar_rooftop_potentials_ID0000083",
+          "runtimeInSeconds": 4.218162,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:27.203936+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000084",
+          "runtimeInSeconds": 4.500785,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:31.452992+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_solar_rooftop_potentials_ID0000085",
+          "runtimeInSeconds": 4.233577,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:35.985484+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000086",
+          "runtimeInSeconds": 4.279533,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:40.248168+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000087",
+          "runtimeInSeconds": 4.285292,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:44.555381+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "cluster_electricity_demand_ID0000088",
+          "runtimeInSeconds": 3.977463,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:48.869814+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "time_aggregation_ID0000089",
+          "runtimeInSeconds": 4.849234,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:52.887761+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "time_aggregation_ID0000090",
+          "runtimeInSeconds": 5.182762,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:04:57.776629+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "time_aggregation_ID0000091",
+          "runtimeInSeconds": 4.838928,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:05:02.995297+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "compose_network_ID0000092",
+          "runtimeInSeconds": 6.643123,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:05:07.869969+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "time_aggregation_ID0000093",
+          "runtimeInSeconds": 4.846519,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:05:14.549584+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "compose_network_ID0000094",
+          "runtimeInSeconds": 6.61907,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:05:19.441500+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "solve_network_ID0000095",
+          "runtimeInSeconds": 983.329152,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:05:26.091002+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "time_aggregation_ID0000096",
+          "runtimeInSeconds": 4.850345,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:21:49.451912+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "compose_network_ID0000097",
+          "runtimeInSeconds": 6.585858,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:21:54.345709+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "time_aggregation_ID0000098",
+          "runtimeInSeconds": 5.20476,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:22:00.968688+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "compose_network_ID0000099",
+          "runtimeInSeconds": 6.580634,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:22:06.216854+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_renewable_profiles_ID0000100",
+          "runtimeInSeconds": 4.503341,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:22:12.829426+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "build_solar_rooftop_potentials_ID0000101",
+          "runtimeInSeconds": 4.221875,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:22:17.361416+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "solve_network_ID0000102",
+          "runtimeInSeconds": 719.399647,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:22:21.614016+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "compose_network_ID0000103",
+          "runtimeInSeconds": 6.735067,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:34:21.051807+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "solve_network_ID0000104",
+          "runtimeInSeconds": 805.935702,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:34:27.824980+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "solve_network_ID0000105",
+          "runtimeInSeconds": 897.221605,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T19:47:53.797484+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "time_aggregation_ID0000106",
+          "runtimeInSeconds": 5.071513,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:02:51.055526+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "compose_network_ID0000107",
+          "runtimeInSeconds": 6.594289,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:02:56.168024+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "solve_network_ID0000108",
+          "runtimeInSeconds": 813.002108,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:03:02.798501+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "time_aggregation_ID0000109",
+          "runtimeInSeconds": 4.958117,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:16:35.837802+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "compose_network_ID0000110",
+          "runtimeInSeconds": 6.580022,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:16:40.833979+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "solve_network_ID0000111",
+          "runtimeInSeconds": 866.305554,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:16:47.442665+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "compose_network_ID0000112",
+          "runtimeInSeconds": 7.146611,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:31:13.796458+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "solve_network_ID0000113",
+          "runtimeInSeconds": 836.481813,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:31:20.967574+00:00",
+          "machines": [
+            "disco"
+          ]
+        },
+        {
+          "id": "solve_network_ID0000114",
+          "runtimeInSeconds": 796.129284,
+          "coreCount": 1,
+          "executedAt": "2026-12-15T20:45:17.474098+00:00",
+          "machines": [
+            "disco"
+          ]
+        }
+      ],
+      "metrics": {
+        "sumTaskRuntimesInSeconds": 7369.325284
+      },
+      "machines": [
+        {
+          "nodeName": "disco",
+          "system": "linux",
+          "release": "6.8.0-111-generic",
+          "architecture": "x86_64",
+          "memoryInBytes": 65352160,
+          "cpu": {
+            "coreCount": 1,
+            "speedInMHz": 2100,
+            "vendor": "Intel"
+          }
+        }
+      ]
+    }
+  },
+  "runtimeSystem": {
+    "name": "Snakemake",
+    "version": "9.27.2",
+    "url": "https://snakemake.readthedocs.io/"
+  }
+}
