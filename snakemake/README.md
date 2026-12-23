@@ -35,6 +35,7 @@ Each application encodes its execution parameters in the instance file name:
   percentage of the input dataset processed, and `<N>scatter` the number of scatter
   units the calling step was split into (2 to 96). The number of scatter units drives
   the width of the workflow, and hence its task count.
+- **PyPSA-Eur** - `pypsa-eur-<SCENARIO>.json`. See the `description` field in each `.json` file for a human-readable description of the `<SCENARIO>`.
 
 ### Provenance
 
